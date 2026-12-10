@@ -131,22 +131,27 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
 <main>
   <section id="setup" class="box" hidden>
     <h2>마을에 들어가기</h2>
-    <p class="mute">처음 한 번만 하면 이 폰이 기억해요. 카톡 안에서 열면 잊어버릴 수 있으니 오른쪽 위 메뉴에서 "다른 브라우저로 열기" 후 홈 화면에 추가해 두면 편해요.</p>
+    <p class="mute">처음 한 번만 하면 이 폰이 기억해요(다음부턴 바로 들어가요). 카톡 안에서 열면 잊어버릴 수 있으니 오른쪽 위 메뉴에서 "다른 브라우저로 열기" 후 홈 화면에 추가해 두면 편해요.</p>
     <div id="step1">
       <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (영문, 단톡방 공지 확인)" autocapitalize="off" autocorrect="off" spellcheck="false"></p>
       <button class="big" id="next">다음</button>
     </div>
     <div id="step2" hidden>
-      <div id="pickWrap">
-        <p style="margin:0 0 6px"><b>내 이름을 눌러 주세요</b> <span class="mute">(전에 기록한 적 있으면 여기 있어요)</span></p>
-        <div class="names" id="names"></div>
-        <p class="mute" style="margin:10px 0 4px">목록에 없으면 처음이에요. 아래에 이름을 적어 주세요.</p>
-      </div>
-      <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)"></p>
+      <p style="margin:0 0 6px"><b>내 이름</b> <span class="mute">(전에 기록한 이름 그대로 적어 주세요)</span></p>
+      <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)" autocomplete="off"></p>
       <p class="mute" style="margin:0">내 캐릭터 고르기</p>
       <div class="avs" id="avs"></div>
       <div class="hint" id="similar" hidden></div>
-      <button class="big" id="go">시작하기</button>
+      <button class="big" id="go">다음</button>
+    </div>
+    <div id="step3" hidden>
+      <p style="margin:0 0 6px"><b id="pinWho"></b></p>
+      <p class="mute" id="pinHelp" style="margin:0 0 8px"></p>
+      <p><input type="password" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="비밀번호 숫자 4자리"></p>
+      <p id="pin2Wrap" hidden><input type="password" id="pin2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="한 번 더 (확인)"></p>
+      <button class="big" id="login">들어가기</button>
+      <p style="margin:10px 0 0"><button class="ghost" type="button" id="pinBack">다른 이름으로</button></p>
+      <p class="mute" style="font-size:13px;margin:10px 0 0">비밀번호를 잊었으면 운영자(김규헌)에게 말해 주세요. 새로 정할 수 있게 풀어 드려요.</p>
     </div>
     <p class="msg" id="setupMsg"></p>
   </section>
@@ -164,7 +169,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       </div>
       <p class="msg" id="vmsg" aria-live="polite"></p>
     </div>
-    <p class="hint">🟢 반짝이는 캐릭터는 <b>지금 마을에 들어와 있는</b> 팀원이에요(실시간으로 움직여요). 흐린 캐릭터는 오늘 기록했지만 지금은 나간 팀원이고, 마지막으로 들른 건물 옆에 서 있어요. 누구든 누르면 👏 응원이 가요.</p>
+    <p class="hint">🟢 마을에는 <b>지금 들어와 있는</b> 팀원만 보여요(실시간으로 움직여요). 누르면 👏 응원이 가요. 오늘 기록한 사람 전체는 팀 현황에서 볼 수 있어요.</p>
   </section>
 
   <section id="me" hidden>
@@ -263,8 +268,10 @@ async function api(method, body, q) {
   try {
     const r = method === 'GET'
       ? await fetch(API + '?' + new URLSearchParams(q), {signal: ctl.signal})
-      : await fetch(API, {method:'POST', body: JSON.stringify(body), headers:{'Content-Type':'text/plain;charset=utf-8'}, signal: ctl.signal});
-    return await r.json();
+      : await fetch(API, {method:'POST', body: JSON.stringify(me && me.tk && body.a !== 'login' && body.a !== 'who' ? Object.assign({tk: me.tk}, body) : body), headers:{'Content-Type':'text/plain;charset=utf-8'}, signal: ctl.signal});
+    const j = await r.json();
+    if (j && j.err === 'auth' && me) { delete me.tk; localStorage.setItem('core10-me', JSON.stringify(me)); location.reload(); }
+    return j;
   } finally { clearTimeout(t); }
 }
 
@@ -320,12 +327,7 @@ function renderVillage() {
   const liveNames = new Set(liveOthers.map(x => x.n));
   const want = [];
   liveOthers.forEach(x => { const [c, r] = near(x.x, x.y); want.push({n: x.n, av: x.av, c, r, cnt: cntOf(x.n), cls: 'live'}); });
-  rows.filter(x => x.d === t && x.n !== me.n && !liveNames.has(x.n)).forEach(x => {
-    let last = -1; x.c.forEach((v,i) => { if (v) last = i; });
-    const b = last >= 0 ? BLD[last] : null;
-    const [c, r] = near(b ? b[3] : PLAZA[0], b ? b[4] : PLAZA[1]);
-    want.push({n: x.n, av: x.av, c, r, cnt: cntOf(x.n), cls: 'away'});
-  });
+  // 지금 접속 중이 아닌 팀원은 마을에 그리지 않아요 (오늘 기록·순위는 팀 현황·TOP 3에서)
   // 같은 사람은 같은 요소를 움직여서 부드럽게 걸어가 보이게
   const box = $('mates'), keep = new Set();
   want.forEach(w => {
@@ -562,49 +564,75 @@ async function saveNow(msgEl, quiet, body0) {
   saving = false;
   if (saveAgain) { const a = saveAgain; saveAgain = null; saveNow(a[0], a[1], a[2]); }
 }
-/* ---------- 입장: 암호 → 이름 고르기 (같은 사람이 다른 이름으로 쌓이지 않게) ---------- */
-let teamNames = [], teamAv = {}, setupCode = '', simOk = '';
+/* ---------- 입장: 암호 → 내 이름 → 내 비밀번호 4자리 (나만 들어가기) ---------- */
+let teamNames = [], teamAv = {}, setupCode = '', simOk = '', pinName = '', pinNew = false;
 const norm = n => n.replace(/\s+/g, '').toLowerCase();
 const setupErr = m => { $('setupMsg').className = 'msg err'; $('setupMsg').textContent = m; };
+const setupSay = m => { $('setupMsg').className = 'msg'; $('setupMsg').textContent = m; };
+const steps = k => ['step1','step2','step3'].forEach((x, i) => $(x).hidden = i !== k);
 $('next').onclick = async () => {
   const c = $('cd').value.trim().toLowerCase();
   if (!c) return setupErr('팀 암호를 적어 주세요.');
-  $('next').disabled = true; $('setupMsg').className = 'msg'; $('setupMsg').textContent = '확인 중…';
+  $('next').disabled = true; setupSay('확인 중…');
   try {
     const r = await api('GET', null, {code: c, days: 60});
-    if (!r.ok) { $('next').disabled = false; return setupErr('팀 암호가 달라요. 단톡방 공지를 확인해 주세요.'); }
+    $('next').disabled = false;
+    if (!r.ok) return setupErr('팀 암호가 달라요. 단톡방 공지를 확인해 주세요.');
     setupCode = c; rows = r.rows;
     r.rows.forEach(x => { if (x.av) teamAv[x.n] = x.av; });
-    teamNames = [...new Set(r.rows.map(x => x.n))].sort((a,b) => a.localeCompare(b,'ko'));
-    $('setupMsg').textContent = '';
-    $('step1').hidden = true; $('step2').hidden = false; $('pickWrap').hidden = !teamNames.length;
-    renderNames();
+    teamNames = [...new Set(r.rows.map(x => x.n))];
+    setupSay(''); steps(1); $('nm').focus();
   } catch (e) { $('next').disabled = false; setupErr('연결이 안 됐어요. 인터넷 확인 후 다시 눌러 주세요.'); }
 };
-function renderNames() {
-  const cur = $('nm').value.trim();
-  $('names').innerHTML = teamNames.map(n => `<button type="button" aria-pressed="${n === cur}">${esc(teamAv[n] || '🙂')} ${esc(n)}</button>`).join('');
-  [...$('names').children].forEach((b, i) => b.onclick = () => {
-    $('nm').value = teamNames[i]; if (teamAv[teamNames[i]]) pickAv = teamAv[teamNames[i]];
-    $('similar').hidden = true; renderNames(); renderAvs();
-  });
-}
-$('nm').addEventListener('input', () => { simOk = ''; $('similar').hidden = true; renderNames(); });
-function enter(n) { me = {n, c: setupCode, av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); document.querySelector('.tabs').hidden = false; start(); }
+$('nm').addEventListener('input', () => { simOk = ''; $('similar').hidden = true; const n = $('nm').value.trim(); if (teamAv[n]) { pickAv = teamAv[n]; renderAvs(); } });
 $('go').onclick = () => {
   const n = $('nm').value.trim().replace(/\s+/g, ' ');
-  if (!n) return setupErr('이름을 고르거나 적어 주세요.');
-  if (teamNames.includes(n) || simOk === n) return enter(n);
+  if (!n) return setupErr('이름을 적어 주세요.');
+  if (teamNames.includes(n) || simOk === n) return toPin(n);
   const k = norm(n);
   const sim = teamNames.find(t => { const tk = norm(t); return tk === k || (k.length >= 2 && (tk.includes(k) || k.includes(tk))); });
   if (sim) {
     $('similar').hidden = false;
     $('similar').innerHTML = `혹시 <b>${esc(sim)}</b>님이세요? 같은 사람이면 같은 이름으로 들어와야 기록이 이어져요.<div class="row" style="margin-top:8px"><button class="big" type="button" id="simYes">네, ${esc(sim)}이에요</button><button class="ghost" type="button" id="simNo">아니요, 다른 사람이에요</button></div>`;
-    $('simYes').onclick = () => { if (teamAv[sim]) pickAv = teamAv[sim]; enter(sim); };
-    $('simNo').onclick = () => { simOk = n; enter(n); };
+    $('simYes').onclick = () => { if (teamAv[sim]) pickAv = teamAv[sim]; toPin(sim); };
+    $('simNo').onclick = () => { simOk = n; toPin(n); };
     return;
   }
-  enter(n);
+  toPin(n);
+};
+async function toPin(n) {
+  pinName = n; $('similar').hidden = true; $('pin').value = ''; $('pin2').value = '';
+  steps(2); $('pinWho').textContent = n + '님'; $('pinHelp').textContent = '확인 중…'; $('pin2Wrap').hidden = true; $('login').disabled = true; setupSay('');
+  try {
+    const r = await api('POST', {a:'who', code: setupCode, n});
+    if (!r.ok) throw new Error(r.err);
+    pinNew = !r.hasPin;
+    $('pinHelp').textContent = pinNew ? '처음이에요! 앞으로 나만 들어올 수 있게 비밀번호 숫자 4자리를 정해 주세요. (생일 4자리처럼 기억하기 쉬운 걸로)' : '내 비밀번호 숫자 4자리를 넣어 주세요.';
+    $('pin2Wrap').hidden = !pinNew; $('login').textContent = pinNew ? '비밀번호 정하고 들어가기' : '들어가기';
+    $('login').disabled = false; $('pin').focus();
+  } catch (e) { $('pinHelp').textContent = ''; setupErr('연결이 안 됐어요. "다른 이름으로"를 눌렀다가 다시 해 주세요.'); }
+}
+$('pin').addEventListener('input', () => { $('pin').value = $('pin').value.replace(/\D/g, '').slice(0, 4); if (!pinNew && $('pin').value.length === 4) $('login').click(); });
+$('pin2').addEventListener('input', () => { $('pin2').value = $('pin2').value.replace(/\D/g, '').slice(0, 4); });
+$('pinBack').onclick = () => { setupSay(''); steps(1); };
+$('login').onclick = async () => {
+  const pin = $('pin').value;
+  if (!/^\d{4}$/.test(pin)) return setupErr('숫자 4자리를 넣어 주세요.');
+  if (pinNew && $('pin2').value !== pin) return setupErr('확인 칸의 숫자가 달라요. 같은 4자리를 한 번 더 넣어 주세요.');
+  $('login').disabled = true; setupSay('확인 중…');
+  try {
+    const r = await api('POST', {a:'login', code: setupCode, n: pinName, pin});
+    $('login').disabled = false;
+    if (!r.ok) {
+      $('pin').value = '';
+      if (r.err === 'locked') return setupErr('여러 번 틀려서 10분 동안 잠겼어요. 잠시 뒤 다시 해 주세요.');
+      if (r.err === 'pin') return setupErr(`비밀번호가 달라요.${r.left > 0 ? ` (남은 기회 ${r.left}번)` : ' 10분 뒤 다시 해 주세요.'}`);
+      return setupErr('다시 시도해 주세요.');
+    }
+    me = {n: pinName, c: setupCode, av: teamAv[pinName] && !pinNew ? (pickAv || teamAv[pinName]) : pickAv, tk: r.tk};
+    localStorage.setItem('core10-me', JSON.stringify(me));
+    setupSay(''); document.querySelector('.tabs').hidden = false; start();
+  } catch (e) { $('login').disabled = false; setupErr('연결이 안 됐어요. 인터넷 확인 후 다시 눌러 주세요.'); }
 };
 $('reset').onclick = () => { localStorage.removeItem('core10-me'); location.reload(); };
 $('t-vil').onclick = () => show('vil'); $('t-me').onclick = () => show('me'); $('t-team').onclick = () => show('team');
@@ -612,7 +640,7 @@ $('reload').onclick = () => { loaded = false; renderTeam(); load(); };
 
 function alert_reset() {
   me = null; ['vil','me','team'].forEach(k => $(k).hidden = true); document.querySelector('.tabs').hidden = true;
-  $('setup').hidden = false; $('step1').hidden = false; $('step2').hidden = true; $('next').disabled = false;
+  $('setup').hidden = false; steps(0); $('next').disabled = false;
   setupErr('팀 암호가 바뀌었어요. 새 암호를 넣어 주세요.');
 }
 function start() {
@@ -627,6 +655,7 @@ function renderAvs() {
 renderAvs();
 if (!API) { $('notReady').hidden = false; document.querySelector('.tabs').hidden = true; }
 else if (!me) { $('setup').hidden = false; document.querySelector('.tabs').hidden = true; }
+else if (!me.tk) { $('setup').hidden = false; document.querySelector('.tabs').hidden = true; setupCode = me.c; pickAv = me.av || pickAv; toPin(me.n); }
 else start();
 
 </script>
