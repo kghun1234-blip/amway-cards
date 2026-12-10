@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리 팀 10 CORE 체크</title>
-<meta name="description" content="매일 10 CORE를 체크하고 서로 응원하는 팀 공간 · 이글스 패밀리 김규헌">
+<title>굿리치 10 CORE 마을</title>
+<meta name="description" content="굿리치팀이 매일 10 CORE를 체크하고 서로 응원하는 마을 · 운영자 이글스 패밀리 굿리치팀 김규헌">
 <meta property="og:type" content="website">
-<meta property="og:title" content="우리 팀 10 CORE 체크">
-<meta property="og:description" content="오늘 한 것만 톡톡. 하나라도 했으면 충분해요 · 이글스 패밀리 김규헌">
+<meta property="og:title" content="굿리치 10 CORE 마을">
+<meta property="og:description" content="오늘 한 것만 톡톡, 서로 👏 응원하는 굿리치팀 마을 · 운영자 이글스 패밀리 굿리치팀 김규헌">
 <meta property="og:url" content="https://kghun1234-blip.github.io/amway-cards/10core/">
 <meta property="og:image" content="https://kghun1234-blip.github.io/amway-cards/10core/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -97,6 +97,17 @@ th:first-child,td:first-child{text-align:left;font-weight:700}
 .avs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .avs button{width:46px;height:46px;font-size:26px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer}
 .avs button[aria-pressed=true]{border-color:var(--n);background:var(--n2)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 10px}
+.podium .p{flex:1;max-width:120px;text-align:center}
+.podium .p .who{font-size:13px;font-weight:700;line-height:1.3;word-break:keep-all}
+.podium .p .who .f{display:block;font-size:26px}
+.podium .p .st{margin-top:4px;border-radius:10px 10px 0 0;color:#fff;font-weight:700;font-size:13px;padding:6px 2px}
+.podium .p1 .st{background:#d4a514;height:64px}.podium .p2 .st{background:#8f9bb0;height:46px}.podium .p3 .st{background:#b8743c;height:34px}
+.podium .empty{opacity:.35}
+.toprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:600;background:var(--y);border-radius:12px;padding:8px 10px;margin:6px 0 8px}
+.rank{width:100%;border-collapse:collapse;font-size:15px}
+.rank td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.rank td.n{text-align:right;font-weight:700;color:var(--ok);white-space:nowrap}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px}
 [hidden]{display:none!important}
 </style>
@@ -104,9 +115,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>우리 팀 10 CORE 체크</h1>
+  <h1>굿리치 10 CORE 마을</h1>
   <p class="sub">오늘 한 것만 톡톡. 하나라도 했으면 충분해요.</p>
-  <p class="by">이글스 패밀리 김규헌 팀 · 개인이 만든 팀 습관 기록장(비공식)</p>
+  <p class="by">운영자: 이글스 패밀리 굿리치팀 김규헌</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-vil" aria-selected="true">10 CORE 마을</button>
     <button role="tab" id="t-me" aria-selected="false">체크 목록</button>
@@ -120,7 +131,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
     <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)"></p>
     <p class="mute" style="margin:0">내 캐릭터 고르기</p>
     <div class="avs" id="avs"></div>
-    <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (단톡방 공지 확인)"></p>
+    <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (영문, 단톡방 공지 확인)" autocapitalize="off" autocorrect="off" spellcheck="false"></p>
     <button class="big" id="go">시작하기</button>
     <p class="msg" id="setupMsg"></p>
   </section>
@@ -129,6 +140,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
     <div class="box">
       <div class="row" style="justify-content:space-between"><b id="vilHead">오늘의 마을</b><span class="mute" id="vilCnt">0 / 10</span></div>
       <div class="livebar" id="liveBar"><span class="dot"></span><span id="liveTxt">마을 접속 확인 중…</span></div>
+      <div class="toprow" id="vilTop" hidden></div>
       <p class="mute" style="margin:2px 0 10px">건물을 누르면 내 캐릭터가 걸어가요. 들어가서 "했어요!"를 누르면 불이 켜져요.</p>
       <div class="vil" id="map"></div>
       <div class="pad">
@@ -166,6 +178,12 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       <div id="today"></div>
     </div>
     <div class="box">
+      <h2 id="monTitle">이번 달 10 CORE 순위</h2>
+      <p class="mute">이번 달 1일부터 오늘까지 체크한 CORE를 모두 더했어요. 같으면 기록한 날이 많은 사람이 앞이에요.</p>
+      <div class="podium" id="podium"></div>
+      <table class="rank" id="rankTbl"></table>
+    </div>
+    <div class="box">
       <h2>최근 7일</h2>
       <p class="mute">칸의 숫자 = 그날 체크한 CORE 수. 색이 진할수록 많이 했어요.</p>
       <div style="overflow-x:auto"><table id="week"></table></div>
@@ -179,7 +197,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
   </section>
   <p style="text-align:center"><button class="ghost" id="reset" hidden>이름·암호 다시 입력</button></p>
 </main>
-<footer>만든 사람: 이글스 패밀리 김규헌 · 팀 습관 기록용 비공식 자료</footer>
+<footer>운영자: 이글스 패밀리 굿리치팀 김규헌</footer>
 </div>
 <script>
 // 구글 Apps Script 웹 앱 주소 (/exec). 비어 있으면 "연결 준비 중" 화면.
@@ -258,14 +276,17 @@ function mapStatic() {
 }
 function placeHero() {
   const h = $('hero'); h.style.left = (pos[0]/COLS*100) + '%'; h.style.top = (pos[1]/ROWS*100) + '%';
-  h.querySelector('.face').textContent = me.av || AVATARS[0]; h.querySelector('.tag').textContent = me.n;
+  h.querySelector('.face').textContent = me.av || AVATARS[0]; h.querySelector('.tag').textContent = medalOf(me.n) + me.n;
 }
 function renderVillage() {
   if (!$('hero')) mapStatic();
   placeHero();
   BLD.forEach(b => $('b'+b[0]).classList.toggle('on', !!checks[b[0]]));
   const n = checks.reduce((a,b)=>a+b,0);
-  $('vilCnt').textContent = n + ' / 10'; $('vilHead').textContent = n === 10 ? '마을 전체에 불이 켜졌어요! 🎉' : '오늘의 마을';
+  $('vilCnt').textContent = n + ' / 10';
+  const top = monthRank().slice(0,3);
+  $('vilTop').hidden = !top.length;
+  $('vilTop').textContent = top.length ? `🏆 ${+dayOff(0).slice(5,7)}월 TOP 3  ` + top.map((x,i) => `${MEDAL[i]} ${x.n} ${x.s}개`).join('  ·  ') : ''; $('vilHead').textContent = n === 10 ? '마을 전체에 불이 켜졌어요! 🎉' : '오늘의 마을';
   // 팀원 캐릭터: 지금 접속 중이면 그 사람이 서 있는 자리에 반짝, 아니면 오늘 마지막 들른 건물 옆에 흐리게
   const t = dayOff(0), spots = {};
   spots[pos[0]+','+pos[1]] = 1;
@@ -290,8 +311,27 @@ function renderVillage() {
   $('liveTxt').textContent = liveOthers.length ? `지금 마을에 ${meLive}명 (나, ${liveOthers.map(x => x.n).join(', ')})` : '지금 마을에는 나 혼자예요. 팀원이 들어오면 반짝이며 나타나요.';
   $('mates').querySelectorAll('.mate').forEach(el => el.onclick = e => { e.stopPropagation(); cheer(el.dataset.n, $('vmsg')); });
 }
+/* ---------- 이번 달 순위 ---------- */
+const MEDAL = ['🥇','🥈','🥉'];
+function monthRank() {
+  const m = dayOff(0).slice(0, 7), by = {};
+  rows.filter(x => x.d.slice(0, 7) === m).forEach(x => {
+    const n = x.c.reduce((a,v)=>a+v,0); if (!n) return;
+    const o = by[x.n] = by[x.n] || {n: x.n, av: x.av, s: 0, days: 0}; o.s += n; o.days++; if (x.av) o.av = x.av;
+  });
+  return Object.values(by).sort((a,b) => b.s - a.s || b.days - a.days || a.n.localeCompare(b.n,'ko'));
+}
+function medalOf(name) { const i = monthRank().slice(0,3).findIndex(x => x.n === name); return i >= 0 ? MEDAL[i] : ''; }
+function renderMonth() {
+  const rk = monthRank(), top = rk.slice(0,3), mon = +dayOff(0).slice(5,7);
+  $('monTitle').textContent = `${mon}월 10 CORE 순위`;
+  const slot = i => { const x = top[i]; return x ? `<div class="p p${i+1}"><div class="who"><span class="f">${esc(x.av || '🙂')}</span>${MEDAL[i]} ${esc(x.n)}</div><div class="st">${x.s}개</div></div>` : `<div class="p p${i+1} empty"><div class="who"><span class="f">❔</span>${MEDAL[i]}</div><div class="st">-</div></div>`; };
+  $('podium').innerHTML = slot(1) + slot(0) + slot(2);
+  $('rankTbl').innerHTML = rk.length ? rk.map((x,i) => `<tr><td>${i < 3 ? MEDAL[i] : (i+1)+'위'} ${esc(x.n)}</td><td class="mute">${x.days}일 기록</td><td class="n">${x.s}개</td></tr>`).join('') : '<tr><td class="mute">아직 이번 달 기록이 없어요. 첫 기록의 주인공이 되어 주세요!</td></tr>';
+}
 function mateHtml(n, av, c, r, cnt, cls) {
-  return `<div class="av mate ${cls}" data-n="${esc(n)}" style="${cell(c,r)}" title="${cls === 'live' ? '지금 접속 중 · ' : ''}눌러서 응원"><span class="face">${esc(av || '🙂')}</span><span class="tag">${esc(n)} ${cnt}</span></div>`;
+  const md = medalOf(n);
+  return `<div class="av mate ${cls}" data-n="${esc(n)}" style="${cell(c,r)}" title="${cls === 'live' ? '지금 접속 중 · ' : ''}눌러서 응원"><span class="face">${esc(av || '🙂')}</span><span class="tag">${md}${esc(n)} ${cnt}</span></div>`;
 }
 /* ---------- 지금 접속 중 신호 (약 20초마다) ---------- */
 async function ping(bye) {
@@ -382,6 +422,7 @@ function renderTeam() {
   const t = dayOff(0), todays = rows.filter(x => x.d === t).sort((a,b) => b.c.reduce((p,q)=>p+q,0) - a.c.reduce((p,q)=>p+q,0));
   const total = todays.reduce((a,x) => a + x.c.reduce((p,q)=>p+q,0), 0);
   $('teamSum').textContent = todays.length ? `오늘 ${todays.length}명이 기록했고, 팀이 함께 CORE ${total}개를 채웠어요.` : '아직 오늘 기록이 없어요. 첫 번째 주인공이 되어 주세요!';
+  renderMonth();
   const liveN = new Set(live.map(x => x.n));
   $('visitSum').textContent = visitors.length ? `오늘 마을에 들른 사람: ${visitors.map(v => (liveN.has(v) ? '🟢' : '') + v).join(', ')}` : '';
   $('today').innerHTML = todays.map(x => {
@@ -398,7 +439,7 @@ function renderTeam() {
 
 async function load() {
   try {
-    const r = await api('GET', null, {code: me.c, days: 21});
+    const r = await api('GET', null, {code: me.c, days: 40});
     if (!r.ok) { if (r.err === 'code') { $('msg').textContent = '팀 암호가 달라요. 아래 버튼으로 다시 입력해 주세요.'; $('msg').className = 'msg err'; } return; }
     rows = r.rows; loaded = true; fillFromRows(); renderStreak(); if (curTab === 'team') renderTeam(); if (curTab === 'vil') renderVillage();
     const mine = rows.find(x => x.d === dayOff(0) && x.n === me.n); if (mine && mine.cheer) { $('vmsg').className = 'msg'; $('vmsg').textContent = `오늘 팀에게 👏 ${mine.cheer}번 응원 받았어요!`; }
@@ -427,7 +468,7 @@ async function saveNow(msgEl, quiet) {
 $('go').onclick = () => {
   const n = $('nm').value.trim(), c = $('cd').value.trim();
   if (!n || !c) { $('setupMsg').className = 'msg err'; $('setupMsg').textContent = '이름과 팀 암호를 모두 적어 주세요.'; return; }
-  me = {n, c, av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); start();
+  me = {n, c: c.toLowerCase(), av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); start();
 };
 $('reset').onclick = () => { localStorage.removeItem('core10-me'); location.reload(); };
 $('t-vil').onclick = () => show('vil'); $('t-me').onclick = () => show('me'); $('t-team').onclick = () => show('team');
