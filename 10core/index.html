@@ -56,6 +56,7 @@ textarea{min-height:64px;resize:vertical}
 .mem .ic{flex:1;font-size:15px;letter-spacing:1px;word-break:break-all}
 .mem .ct{font-weight:700;color:var(--ok);white-space:nowrap}
 .mem .memo{display:block;font-size:13.5px;color:var(--mute);letter-spacing:0}
+.cheer:disabled{opacity:.6}
 .cheer{height:36px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--y);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
@@ -94,6 +95,9 @@ th:first-child,td:first-child{text-align:left;font-weight:700}
 .pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin-top:12px}
 .pad button{border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 .pad button:active{background:var(--n2)}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names button{height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.names button[aria-pressed=true]{border-color:var(--n);background:var(--n);color:#fff}
 .avs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .avs button{width:46px;height:46px;font-size:26px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer}
 .avs button[aria-pressed=true]{border-color:var(--n);background:var(--n2)}
@@ -126,13 +130,24 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
 </header>
 <main>
   <section id="setup" class="box" hidden>
-    <h2>처음 한 번만 적어 주세요</h2>
-    <p class="mute">이 폰에 기억해 둬요. 팀 안에서 부르는 이름이면 돼요.</p>
-    <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)"></p>
-    <p class="mute" style="margin:0">내 캐릭터 고르기</p>
-    <div class="avs" id="avs"></div>
-    <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (영문, 단톡방 공지 확인)" autocapitalize="off" autocorrect="off" spellcheck="false"></p>
-    <button class="big" id="go">시작하기</button>
+    <h2>마을에 들어가기</h2>
+    <p class="mute">처음 한 번만 하면 이 폰이 기억해요. 카톡 안에서 열면 잊어버릴 수 있으니 오른쪽 위 메뉴에서 "다른 브라우저로 열기" 후 홈 화면에 추가해 두면 편해요.</p>
+    <div id="step1">
+      <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (영문, 단톡방 공지 확인)" autocapitalize="off" autocorrect="off" spellcheck="false"></p>
+      <button class="big" id="next">다음</button>
+    </div>
+    <div id="step2" hidden>
+      <div id="pickWrap">
+        <p style="margin:0 0 6px"><b>내 이름을 눌러 주세요</b> <span class="mute">(전에 기록한 적 있으면 여기 있어요)</span></p>
+        <div class="names" id="names"></div>
+        <p class="mute" style="margin:10px 0 4px">목록에 없으면 처음이에요. 아래에 이름을 적어 주세요.</p>
+      </div>
+      <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)"></p>
+      <p class="mute" style="margin:0">내 캐릭터 고르기</p>
+      <div class="avs" id="avs"></div>
+      <div class="hint" id="similar" hidden></div>
+      <button class="big" id="go">시작하기</button>
+    </div>
     <p class="msg" id="setupMsg"></p>
   </section>
 
@@ -149,7 +164,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       </div>
       <p class="msg" id="vmsg" aria-live="polite"></p>
     </div>
-    <p class="hint">🟢 반짝이는 캐릭터는 <b>지금 마을에 들어와 있는</b> 팀원이에요(20초마다 새로 봐요). 흐린 캐릭터는 오늘 기록했지만 지금은 나간 팀원이고, 마지막으로 들른 건물 옆에 서 있어요. 누구든 누르면 👏 응원이 가요.</p>
+    <p class="hint">🟢 반짝이는 캐릭터는 <b>지금 마을에 들어와 있는</b> 팀원이에요(실시간으로 움직여요). 흐린 캐릭터는 오늘 기록했지만 지금은 나간 팀원이고, 마지막으로 들른 건물 옆에 서 있어요. 누구든 누르면 👏 응원이 가요.</p>
   </section>
 
   <section id="me" hidden>
@@ -161,7 +176,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       <div class="grid" id="grid"></div>
       <div class="meter"><div class="tr"><i id="bar" style="width:0"></i></div><span id="cnt">0 / 10</span></div>
       <p style="margin:12px 0 8px"><textarea id="memo" maxlength="200" placeholder="한 줄 메모 (예: 독서 20쪽, 오늘 미팅 OO님 초대)"></textarea></p>
-      <button class="big" id="save" style="width:100%">저장하고 팀에 알리기</button>
+      <p class="mute" style="margin:0;font-size:13px">✔ 누르는 즉시 자동 저장되고 팀 현황에 바로 보여요.</p>
       <p class="msg" id="msg" aria-live="polite"></p>
     </div>
     <div class="box">
@@ -188,7 +203,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       <p class="mute">칸의 숫자 = 그날 체크한 CORE 수. 색이 진할수록 많이 했어요.</p>
       <div style="overflow-x:auto"><table id="week"></table></div>
     </div>
-    <p class="hint">👏 응원은 누구나 몇 번이든 눌러도 돼요. 비교보다 서로 박수 쳐 주는 곳이에요.</p>
+    <p class="hint">👏 응원은 팀원 한 명에게 하루 한 번 보낼 수 있어요. 비교보다 서로 박수 쳐 주는 곳이에요.</p>
   </section>
 
   <section id="notReady" class="box" hidden>
@@ -201,6 +216,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
 </div>
 <script>
 // 구글 Apps Script 웹 앱 주소 (/exec). 비어 있으면 "연결 준비 중" 화면.
+// 실시간 서버(Firebase Realtime Database). 비어 있으면 20초 접속 신호 방식으로 동작.
+const FB = { databaseURL: 'https://goodrich-10core-village-default-rtdb.asia-southeast1.firebasedatabase.app', projectId: 'goodrich-10core-village' };
+const FB_VER = '13.5.0';
 const API = 'https://script.google.com/macros/s/AKfycby3bVzeD8Wtbt9Sg38XH9KiKLVXvnOC3jdRqefncXnRC_UkKpIlsyfy5EifIWvDcfd3/exec';
 const CORES = [
   ['💪','체력','운동·걷기·스트레칭'],
@@ -254,6 +272,7 @@ function show(tab) {
   curTab = tab;
   ['vil','me','team'].forEach(k => { $('t-'+k).setAttribute('aria-selected', tab === k); $(k).hidden = tab !== k; });
   if (tab === 'team') renderTeam();
+  flushList();
   if (tab === 'vil') { if (sel) { sel = 0; renderDays(); fillFromRows(); } renderVillage(); }
 }
 
@@ -275,6 +294,7 @@ function mapStatic() {
   document.querySelectorAll('.pad button').forEach(b => b.onclick = () => { const [dx,dy] = b.dataset.d.split(',').map(Number); step(dx, dy); });
 }
 function placeHero() {
+  if (rt) rtSend();
   const h = $('hero'); h.style.left = (pos[0]/COLS*100) + '%'; h.style.top = (pos[1]/ROWS*100) + '%';
   h.querySelector('.face').textContent = me.av || AVATARS[0]; h.querySelector('.tag').textContent = medalOf(me.n) + me.n;
 }
@@ -298,18 +318,35 @@ function renderVillage() {
   };
   const liveOthers = live.filter(x => x.n !== me.n);
   const liveNames = new Set(liveOthers.map(x => x.n));
-  const html = [];
-  liveOthers.forEach(x => { const [c, r] = near(x.x, x.y); html.push(mateHtml(x.n, x.av, c, r, cntOf(x.n), 'live')); });
+  const want = [];
+  liveOthers.forEach(x => { const [c, r] = near(x.x, x.y); want.push({n: x.n, av: x.av, c, r, cnt: cntOf(x.n), cls: 'live'}); });
   rows.filter(x => x.d === t && x.n !== me.n && !liveNames.has(x.n)).forEach(x => {
     let last = -1; x.c.forEach((v,i) => { if (v) last = i; });
     const b = last >= 0 ? BLD[last] : null;
     const [c, r] = near(b ? b[3] : PLAZA[0], b ? b[4] : PLAZA[1]);
-    html.push(mateHtml(x.n, x.av, c, r, cntOf(x.n), 'away'));
+    want.push({n: x.n, av: x.av, c, r, cnt: cntOf(x.n), cls: 'away'});
   });
-  $('mates').innerHTML = html.join('');
+  // 같은 사람은 같은 요소를 움직여서 부드럽게 걸어가 보이게
+  const box = $('mates'), keep = new Set();
+  want.forEach(w => {
+    let el = [...box.children].find(e => e.dataset.n === w.n);
+    if (!el) {
+      el = document.createElement('div'); el.dataset.n = w.n;
+      el.innerHTML = '<span class="face"></span><span class="tag"></span>';
+      el.onclick = e => { e.stopPropagation(); cheer(w.n, $('vmsg')); };
+      el.style.left = (w.c/COLS*100) + '%'; el.style.top = (w.r/ROWS*100) + '%';
+      box.appendChild(el);
+    }
+    el.className = 'av mate ' + w.cls;
+    el.title = (w.cls === 'live' ? '지금 접속 중 · ' : '') + '눌러서 응원';
+    el.querySelector('.face').textContent = w.av || '🙂';
+    el.querySelector('.tag').textContent = medalOf(w.n) + w.n + ' ' + w.cnt;
+    el.style.left = (w.c/COLS*100) + '%'; el.style.top = (w.r/ROWS*100) + '%';
+    keep.add(w.n);
+  });
+  [...box.children].forEach(e => { if (!keep.has(e.dataset.n)) e.remove(); });
   const meLive = 1 + liveOthers.length;
   $('liveTxt').textContent = liveOthers.length ? `지금 마을에 ${meLive}명 (나, ${liveOthers.map(x => x.n).join(', ')})` : '지금 마을에는 나 혼자예요. 팀원이 들어오면 반짝이며 나타나요.';
-  $('mates').querySelectorAll('.mate').forEach(el => el.onclick = e => { e.stopPropagation(); cheer(el.dataset.n, $('vmsg')); });
 }
 /* ---------- 이번 달 순위 ---------- */
 const MEDAL = ['🥇','🥈','🥉'];
@@ -350,8 +387,52 @@ function startPing() {
   if (document.hidden) return;
   ping(); pingTimer = setInterval(() => { if (!document.hidden) ping(); }, 20000);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInterval(pingTimer); ping(true); } else if (me && API) startPing(); });
-window.addEventListener('pagehide', () => ping(true));
+document.addEventListener('visibilitychange', () => {
+  if (rt) { if (document.hidden) rtBye(); else rtHello(); return; }
+  if (document.hidden) { clearInterval(pingTimer); ping(true); } else if (me && API) startPing();
+});
+/* ---------- 실시간 서버 (Firebase): 걸을 때마다 위치를 바로 나눠요 ---------- */
+let rt = null, rtLast = 0, rtTimer = null;
+const safeKey = n => n.replace(/[.#$\[\]\/]/g, '_');
+async function rtStart() {
+  if (!FB || !FB_VER) return false;
+  try {
+    const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+    const A = await import(base + 'firebase-app.js'), D = await import(base + 'firebase-database.js');
+    const app = A.initializeApp(FB), db = D.getDatabase(app);
+    const room = 'rooms/' + me.c.trim().toLowerCase();
+    const meRef = D.ref(db, room + '/live/' + safeKey(me.n));
+    rt = {D, db, room, meRef};
+    D.onValue(D.ref(db, '.info/connected'), s => { if (s.val() === true) rtHello(); });
+    D.onValue(D.ref(db, room + '/live'), s => {
+      const v = s.val() || {}, now = Date.now();
+      live = Object.values(v).filter(x => x && x.n && (!x.t || now - x.t < 10 * 60 * 1000));
+      if (curTab === 'vil') renderVillage(); if (curTab === 'team') renderTeam();
+    }, () => { rt = null; startPing(); });
+    D.onValue(D.ref(db, room + '/visit/' + dayOff(0)), s => { visitors = Object.values(s.val() || {}); if (curTab === 'team') renderTeam(); });
+    setInterval(() => { if (!document.hidden) load(); }, 60000);
+    return true;
+  } catch (e) { rt = null; return false; }
+}
+function rtHello() {
+  if (!rt) return;
+  const {D, meRef, db, room} = rt;
+  D.onDisconnect(meRef).remove();
+  rtSend(true);
+  D.set(D.ref(db, room + '/visit/' + dayOff(0) + '/' + safeKey(me.n)), me.n).catch(() => {});
+}
+function rtBye() { if (rt) rt.D.remove(rt.meRef).catch(() => {}); }
+let rtPos = '';
+function rtSend(now) {
+  if (!rt) return;
+  const key = pos[0] + ',' + pos[1];
+  if (!now && key === rtPos) return;
+  rtPos = key;
+  const go = () => { rtLast = Date.now(); rt.D.set(rt.meRef, {n: me.n, av: me.av || '', x: pos[0], y: pos[1], t: Date.now()}).catch(() => {}); };
+  clearTimeout(rtTimer);
+  if (now || Date.now() - rtLast > 120) go(); else rtTimer = setTimeout(go, 120);
+}
+window.addEventListener('pagehide', () => { if (rt) rtBye(); else ping(true); });
 function tileBld(c, r) { return BLD.find(b => b[3] === c && b[4] === r); }
 function step(dx, dy) {
   if (walking) { clearInterval(walking); walking = null; $('hero').classList.remove('walk'); }
@@ -368,7 +449,7 @@ function walkTo(c, r) {
   }, 170);
 }
 function arrive() {
-  if (Date.now() - lastPing > 4000) ping();
+  if (!rt && Date.now() - lastPing > 4000) ping();
   const b = tileBld(pos[0], pos[1]), p = $('pop');
   if (!b) { p.hidden = true; return; }
   const done = !!checks[b[0]];
@@ -386,21 +467,28 @@ function arrive() {
   });
 }
 function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveNow($('vmsg'), true), 700); }
+const cheeredKey = () => 'core10-cheer-' + dayOff(0);
+const cheered = () => JSON.parse(localStorage.getItem(cheeredKey()) || '[]');
 async function cheer(name, msgEl) {
-  const t = dayOff(0), r = rows.find(x => x.d === t && x.n === name); if (!r) return;
+  const t = dayOff(0), r = rows.find(x => x.d === t && x.n === name);
+  const say = (m) => { if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = m; } };
+  if (name === me.n) { say('내 캐릭터예요. 응원은 팀원에게 보내 주세요 😊'); return; }
+  if (!r) { say(`${name}님은 오늘 아직 기록이 없어요. 기록하면 응원할 수 있어요.`); return; }
+  if (cheered().includes(name)) { say(`${name}님께는 오늘 이미 👏 응원을 보냈어요. 내일 또 보내 주세요!`); return; }
+  localStorage.setItem(cheeredKey(), JSON.stringify(cheered().concat(name)));
   r.cheer = (r.cheer || 0) + 1;
-  if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = `${name}님께 👏 응원을 보냈어요!`; }
-  try { await api('POST', {a:'cheer', code: me.c, d: t, n: name}); } catch(e) {}
+  say(`${name}님께 👏 응원을 보냈어요!`);
+  try { const res = await api('POST', {a:'cheer', code: me.c, d: t, n: name, from: me.n}); if (!res.ok && res.err === 'dup') { r.cheer--; say(`${name}님께는 오늘 이미 👏 응원을 보냈어요.`); } } catch(e) {}
   if (curTab === 'team') renderTeam();
 }
 
 function renderDays() {
   $('days').innerHTML = ['오늘','어제'].map((l,i) => `<button aria-pressed="${i===sel}" data-k="${i}">${l}</button>`).join('');
-  $('days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.k; fillFromRows(); renderDays(); });
+  $('days').querySelectorAll('button').forEach(b => b.onclick = () => { flushList(); sel = +b.dataset.k; fillFromRows(); renderDays(); });
 }
 function renderGrid() {
   $('grid').innerHTML = CORES.map((c,i) => `<button class="core" aria-pressed="${!!checks[i]}" data-i="${i}"><span class="e">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></button>`).join('');
-  $('grid').querySelectorAll('.core').forEach(b => b.onclick = () => { const i = +b.dataset.i; checks[i] = checks[i] ? 0 : 1; renderGrid(); });
+  $('grid').querySelectorAll('.core').forEach(b => b.onclick = () => { const i = +b.dataset.i; checks[i] = checks[i] ? 0 : 1; renderGrid(); listSave(700); });
   const n = checks.reduce((a,b) => a+b, 0);
   $('bar').style.width = (n*10) + '%'; $('cnt').textContent = n + ' / 10';
 }
@@ -428,7 +516,7 @@ function renderTeam() {
   $('today').innerHTML = todays.map(x => {
     const n = x.c.reduce((a,b)=>a+b,0);
     const ic = CORES.filter((_,i) => x.c[i]).map(c => c[0]).join(' ');
-    return `<div class="mem"><span class="nm">${esc(x.n)}</span><span class="ic">${ic || '·'}${x.m ? `<span class="memo">${esc(x.m)}</span>` : ''}</span><span class="ct">${n}</span><button class="cheer" data-n="${esc(x.n)}">👏 ${x.cheer||''}</button></div>`;
+    return `<div class="mem"><span class="nm">${esc(x.n)}</span><span class="ic">${ic || '·'}${x.m ? `<span class="memo">${esc(x.m)}</span>` : ''}</span><span class="ct">${n}</span><button class="cheer" data-n="${esc(x.n)}" ${x.n === me.n || cheered().includes(x.n) ? 'disabled' : ''}>👏 ${x.cheer||''}${cheered().includes(x.n) ? ' ✓' : ''}</button></div>`;
   }).join('');
   $('today').querySelectorAll('.cheer').forEach(b => b.onclick = () => { b.disabled = true; cheer(b.dataset.n, null); });
   const names = [...new Set(rows.map(x => x.n))].sort((a,b) => a.localeCompare(b,'ko'));
@@ -440,16 +528,24 @@ function renderTeam() {
 async function load() {
   try {
     const r = await api('GET', null, {code: me.c, days: 40});
-    if (!r.ok) { if (r.err === 'code') { $('msg').textContent = '팀 암호가 달라요. 아래 버튼으로 다시 입력해 주세요.'; $('msg').className = 'msg err'; } return; }
+    if (!r.ok) { if (r.err === 'code') { localStorage.removeItem('core10-me'); alert_reset(); } return; }
     rows = r.rows; loaded = true; fillFromRows(); renderStreak(); if (curTab === 'team') renderTeam(); if (curTab === 'vil') renderVillage();
     const mine = rows.find(x => x.d === dayOff(0) && x.n === me.n); if (mine && mine.cheer) { $('vmsg').className = 'msg'; $('vmsg').textContent = `오늘 팀에게 👏 ${mine.cheer}번 응원 받았어요!`; }
   } catch (e) { $('streak').textContent = '기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; }
 }
 
-$('save').onclick = () => saveNow($('msg'), false);
-async function saveNow(msgEl, quiet) {
-  $('save').disabled = true; msgEl.className = 'msg'; if (!quiet) msgEl.textContent = '저장 중…';
-  const body = {a:'save', code: me.c, d: dayOff(sel), n: me.n, c: checks.slice(), m: $('memo').value.trim(), av: me.av || ''};
+/* 체크 목록: 누르거나 메모를 쓰면 잠시 뒤 자동 저장 (버튼 없음) */
+let listTimer = null;
+function listSave(ms) { clearTimeout(listTimer); $('msg').className = 'msg'; $('msg').textContent = '저장 중…'; listTimer = setTimeout(() => saveNow($('msg'), false), ms); }
+$('memo').addEventListener('input', () => listSave(1500));
+$('memo').addEventListener('blur', () => flushList());
+let saving = false, saveAgain = null;
+function flushList() { if (listTimer) { clearTimeout(listTimer); saveNow($('msg'), false); } }
+async function saveNow(msgEl, quiet, body0) {
+  listTimer = null;
+  const body = body0 || {a:'save', code: me.c, d: dayOff(sel), n: me.n, c: checks.slice(), m: $('memo').value.trim(), av: me.av || ''};
+  if (saving) { saveAgain = [msgEl, quiet, body]; return; }
+  saving = true; msgEl.className = 'msg'; if (!quiet) msgEl.textContent = '저장 중…';
   try {
     const r = await api('POST', body);
     if (!r.ok) throw new Error(r.err);
@@ -457,27 +553,72 @@ async function saveNow(msgEl, quiet) {
     const row = {d: body.d, n: me.n, c: body.c, m: body.m, av: body.av, cheer: i >= 0 ? rows[i].cheer : 0};
     if (i >= 0) rows[i] = row; else rows.push(row);
     const n = body.c.reduce((a,b)=>a+b,0);
-    if (!quiet) msgEl.textContent = n ? `${n}개 저장! ` + CHEERS[Math.floor(Math.random()*CHEERS.length)] : '저장했어요. 내일 하나부터 다시 해요 🌱';
+    if (!quiet) msgEl.textContent = n ? `✓ ${n}개 자동 저장! ` + CHEERS[Math.floor(Math.random()*CHEERS.length)] : '✓ 자동 저장됐어요.';
     renderStreak();
   } catch (e) {
     msgEl.className = 'msg err';
     msgEl.textContent = e.message === 'code' ? '팀 암호가 달라요. 아래 버튼으로 다시 입력해 주세요.' : '저장이 안 됐어요. 인터넷 확인 후 다시 시도해 주세요.';
   }
-  $('save').disabled = false;
+  saving = false;
+  if (saveAgain) { const a = saveAgain; saveAgain = null; saveNow(a[0], a[1], a[2]); }
 }
+/* ---------- 입장: 암호 → 이름 고르기 (같은 사람이 다른 이름으로 쌓이지 않게) ---------- */
+let teamNames = [], teamAv = {}, setupCode = '', simOk = '';
+const norm = n => n.replace(/\s+/g, '').toLowerCase();
+const setupErr = m => { $('setupMsg').className = 'msg err'; $('setupMsg').textContent = m; };
+$('next').onclick = async () => {
+  const c = $('cd').value.trim().toLowerCase();
+  if (!c) return setupErr('팀 암호를 적어 주세요.');
+  $('next').disabled = true; $('setupMsg').className = 'msg'; $('setupMsg').textContent = '확인 중…';
+  try {
+    const r = await api('GET', null, {code: c, days: 60});
+    if (!r.ok) { $('next').disabled = false; return setupErr('팀 암호가 달라요. 단톡방 공지를 확인해 주세요.'); }
+    setupCode = c; rows = r.rows;
+    r.rows.forEach(x => { if (x.av) teamAv[x.n] = x.av; });
+    teamNames = [...new Set(r.rows.map(x => x.n))].sort((a,b) => a.localeCompare(b,'ko'));
+    $('setupMsg').textContent = '';
+    $('step1').hidden = true; $('step2').hidden = false; $('pickWrap').hidden = !teamNames.length;
+    renderNames();
+  } catch (e) { $('next').disabled = false; setupErr('연결이 안 됐어요. 인터넷 확인 후 다시 눌러 주세요.'); }
+};
+function renderNames() {
+  const cur = $('nm').value.trim();
+  $('names').innerHTML = teamNames.map(n => `<button type="button" aria-pressed="${n === cur}">${esc(teamAv[n] || '🙂')} ${esc(n)}</button>`).join('');
+  [...$('names').children].forEach((b, i) => b.onclick = () => {
+    $('nm').value = teamNames[i]; if (teamAv[teamNames[i]]) pickAv = teamAv[teamNames[i]];
+    $('similar').hidden = true; renderNames(); renderAvs();
+  });
+}
+$('nm').addEventListener('input', () => { simOk = ''; $('similar').hidden = true; renderNames(); });
+function enter(n) { me = {n, c: setupCode, av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); document.querySelector('.tabs').hidden = false; start(); }
 $('go').onclick = () => {
-  const n = $('nm').value.trim(), c = $('cd').value.trim();
-  if (!n || !c) { $('setupMsg').className = 'msg err'; $('setupMsg').textContent = '이름과 팀 암호를 모두 적어 주세요.'; return; }
-  me = {n, c: c.toLowerCase(), av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); start();
+  const n = $('nm').value.trim().replace(/\s+/g, ' ');
+  if (!n) return setupErr('이름을 고르거나 적어 주세요.');
+  if (teamNames.includes(n) || simOk === n) return enter(n);
+  const k = norm(n);
+  const sim = teamNames.find(t => { const tk = norm(t); return tk === k || (k.length >= 2 && (tk.includes(k) || k.includes(tk))); });
+  if (sim) {
+    $('similar').hidden = false;
+    $('similar').innerHTML = `혹시 <b>${esc(sim)}</b>님이세요? 같은 사람이면 같은 이름으로 들어와야 기록이 이어져요.<div class="row" style="margin-top:8px"><button class="big" type="button" id="simYes">네, ${esc(sim)}이에요</button><button class="ghost" type="button" id="simNo">아니요, 다른 사람이에요</button></div>`;
+    $('simYes').onclick = () => { if (teamAv[sim]) pickAv = teamAv[sim]; enter(sim); };
+    $('simNo').onclick = () => { simOk = n; enter(n); };
+    return;
+  }
+  enter(n);
 };
 $('reset').onclick = () => { localStorage.removeItem('core10-me'); location.reload(); };
 $('t-vil').onclick = () => show('vil'); $('t-me').onclick = () => show('me'); $('t-team').onclick = () => show('team');
 $('reload').onclick = () => { loaded = false; renderTeam(); load(); };
 
+function alert_reset() {
+  me = null; ['vil','me','team'].forEach(k => $(k).hidden = true); document.querySelector('.tabs').hidden = true;
+  $('setup').hidden = false; $('step1').hidden = false; $('step2').hidden = true; $('next').disabled = false;
+  setupErr('팀 암호가 바뀌었어요. 새 암호를 넣어 주세요.');
+}
 function start() {
   $('setup').hidden = true;
   $('who').textContent = me.n + '님'; $('reset').hidden = false;
-  renderDays(); renderGrid(); show(location.hash === '#team' ? 'team' : location.hash === '#list' ? 'me' : 'vil'); load(); startPing();
+  renderDays(); renderGrid(); show(location.hash === '#team' ? 'team' : location.hash === '#list' ? 'me' : 'vil'); load(); rtStart().then(ok => { if (!ok) startPing(); });
 }
 function renderAvs() {
   $('avs').innerHTML = AVATARS.map(a => `<button type="button" aria-pressed="${a===pickAv}">${a}</button>`).join('');
@@ -487,7 +628,7 @@ renderAvs();
 if (!API) { $('notReady').hidden = false; document.querySelector('.tabs').hidden = true; }
 else if (!me) { $('setup').hidden = false; document.querySelector('.tabs').hidden = true; }
 else start();
-$('go').addEventListener('click', () => { document.querySelector('.tabs').hidden = false; });
+
 </script>
 </body>
 </html>
