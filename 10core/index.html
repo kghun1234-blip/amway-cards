@@ -79,6 +79,13 @@ th:first-child,td:first-child{text-align:left;font-weight:700}
 .av.mine{z-index:4}.av.mine .tag{background:#ffd84a;color:#2b2200}
 .av.mate{pointer-events:auto;cursor:pointer;opacity:.95}
 .av.mate .face{font-size:clamp(18px,5vw,26px)}
+.av.live .face{animation:glow 1.6s ease-in-out infinite}
+.av.live .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:4px;vertical-align:1px;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.av.away{opacity:.55}
+@keyframes glow{50%{filter:drop-shadow(0 0 6px #7fe0a8) drop-shadow(0 0 2px #fff)}}
+.livebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px;font-size:14px;font-weight:600;color:var(--ok)}
+.livebar .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
 .av.walk .face{animation:bob .32s infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .pop{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:6;cursor:default}
@@ -121,6 +128,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
   <section id="vil" hidden>
     <div class="box">
       <div class="row" style="justify-content:space-between"><b id="vilHead">오늘의 마을</b><span class="mute" id="vilCnt">0 / 10</span></div>
+      <div class="livebar" id="liveBar"><span class="dot"></span><span id="liveTxt">마을 접속 확인 중…</span></div>
       <p class="mute" style="margin:2px 0 10px">건물을 누르면 내 캐릭터가 걸어가요. 들어가서 "했어요!"를 누르면 불이 켜져요.</p>
       <div class="vil" id="map"></div>
       <div class="pad">
@@ -129,7 +137,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
       </div>
       <p class="msg" id="vmsg" aria-live="polite"></p>
     </div>
-    <p class="hint">마을의 다른 캐릭터는 오늘 기록한 팀원이에요. 마지막으로 들른 건물 앞에 서 있어요. 누르면 👏 응원이 가요.</p>
+    <p class="hint">🟢 반짝이는 캐릭터는 <b>지금 마을에 들어와 있는</b> 팀원이에요(20초마다 새로 봐요). 흐린 캐릭터는 오늘 기록했지만 지금은 나간 팀원이고, 마지막으로 들른 건물 옆에 서 있어요. 누구든 누르면 👏 응원이 가요.</p>
   </section>
 
   <section id="me" hidden>
@@ -154,6 +162,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px
     <div class="box">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">오늘 우리 팀</h2><button class="ghost" id="reload">새로고침</button></div>
       <p class="mute" id="teamSum"></p>
+      <p class="mute" id="visitSum" style="margin-top:-4px"></p>
       <div id="today"></div>
     </div>
     <div class="box">
@@ -209,6 +218,7 @@ const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayOff = k => { const d = new Date(); d.setDate(d.getDate()-k); return ymd(d); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let me = JSON.parse(localStorage.getItem('core10-me') || 'null');
+let live = [], visitors = [], pingTimer = null, lastPing = 0, pingN = 0;
 let pos = PLAZA.slice(), walking = null, saveTimer = null, curTab = 'vil', pickAv = AVATARS[0];
 let rows = [], sel = 0, checks = new Array(10).fill(0), loaded = false;
 
@@ -256,22 +266,52 @@ function renderVillage() {
   BLD.forEach(b => $('b'+b[0]).classList.toggle('on', !!checks[b[0]]));
   const n = checks.reduce((a,b)=>a+b,0);
   $('vilCnt').textContent = n + ' / 10'; $('vilHead').textContent = n === 10 ? '마을 전체에 불이 켜졌어요! 🎉' : '오늘의 마을';
-  // 팀원 캐릭터
-  const t = dayOff(0), mates = rows.filter(x => x.d === t && x.n !== me.n);
-  const spots = {};
-  $('mates').innerHTML = mates.map(x => {
+  // 팀원 캐릭터: 지금 접속 중이면 그 사람이 서 있는 자리에 반짝, 아니면 오늘 마지막 들른 건물 옆에 흐리게
+  const t = dayOff(0), spots = {};
+  spots[pos[0]+','+pos[1]] = 1;
+  const cntOf = nm => { const r = rows.find(x => x.d === t && x.n === nm); return r ? r.c.reduce((a,v)=>a+v,0) : 0; };
+  const near = (bc, br) => {
+    const free = [[0,0],[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,2],[2,0],[-2,0],[0,-2]]
+      .map(([dx,dy]) => [bc+dx, br+dy]).filter(([c,r]) => c >= 0 && r >= 0 && c < COLS && r < ROWS && !spots[c+','+r] && !(tileBld(c,r) && !(c===bc && r===br && false)));
+    const [c, r] = free[0] || [bc, br]; spots[c+','+r] = 1; return [c, r];
+  };
+  const liveOthers = live.filter(x => x.n !== me.n);
+  const liveNames = new Set(liveOthers.map(x => x.n));
+  const html = [];
+  liveOthers.forEach(x => { const [c, r] = near(x.x, x.y); html.push(mateHtml(x.n, x.av, c, r, cntOf(x.n), 'live')); });
+  rows.filter(x => x.d === t && x.n !== me.n && !liveNames.has(x.n)).forEach(x => {
     let last = -1; x.c.forEach((v,i) => { if (v) last = i; });
     const b = last >= 0 ? BLD[last] : null;
-    // 건물(또는 분수) 바로 옆 빈 칸에 서기
-    const bc = b ? b[3] : PLAZA[0], br = b ? b[4] : PLAZA[1];
-    const free = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,2],[2,0],[-2,0],[0,-2]]
-      .map(([dx,dy]) => [bc+dx, br+dy]).filter(([c,r]) => c >= 0 && r >= 0 && c < COLS && r < ROWS && !tileBld(c,r) && !spots[c+','+r]);
-    const [c, r] = free[0] || [bc, br]; spots[c+','+r] = 1;
-    const cnt = x.c.reduce((a,v)=>a+v,0);
-    return `<div class="av mate" data-n="${esc(x.n)}" style="${cell(c,r)}" title="눌러서 응원"><span class="face">${esc(x.av || '🙂')}</span><span class="tag">${esc(x.n)} ${cnt}</span></div>`;
-  }).join('');
+    const [c, r] = near(b ? b[3] : PLAZA[0], b ? b[4] : PLAZA[1]);
+    html.push(mateHtml(x.n, x.av, c, r, cntOf(x.n), 'away'));
+  });
+  $('mates').innerHTML = html.join('');
+  const meLive = 1 + liveOthers.length;
+  $('liveTxt').textContent = liveOthers.length ? `지금 마을에 ${meLive}명 (나, ${liveOthers.map(x => x.n).join(', ')})` : '지금 마을에는 나 혼자예요. 팀원이 들어오면 반짝이며 나타나요.';
   $('mates').querySelectorAll('.mate').forEach(el => el.onclick = e => { e.stopPropagation(); cheer(el.dataset.n, $('vmsg')); });
 }
+function mateHtml(n, av, c, r, cnt, cls) {
+  return `<div class="av mate ${cls}" data-n="${esc(n)}" style="${cell(c,r)}" title="${cls === 'live' ? '지금 접속 중 · ' : ''}눌러서 응원"><span class="face">${esc(av || '🙂')}</span><span class="tag">${esc(n)} ${cnt}</span></div>`;
+}
+/* ---------- 지금 접속 중 신호 (약 20초마다) ---------- */
+async function ping(bye) {
+  if (!me || !API) return;
+  lastPing = Date.now();
+  const body = {a:'ping', code: me.c, n: me.n, av: me.av || '', x: pos[0], y: pos[1]};
+  if (bye) { body.bye = 1; try { fetch(API, {method:'POST', body: JSON.stringify(body), headers:{'Content-Type':'text/plain;charset=utf-8'}, keepalive: true}); } catch(e) {} return; }
+  try {
+    const r = await api('POST', body);
+    if (r.ok) { live = r.live || []; visitors = r.visitors || []; if (curTab === 'vil') renderVillage(); if (curTab === 'team') renderTeam(); }
+  } catch(e) {}
+  if (++pingN % 3 === 0) load();
+}
+function startPing() {
+  clearInterval(pingTimer);
+  if (document.hidden) return;
+  ping(); pingTimer = setInterval(() => { if (!document.hidden) ping(); }, 20000);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInterval(pingTimer); ping(true); } else if (me && API) startPing(); });
+window.addEventListener('pagehide', () => ping(true));
 function tileBld(c, r) { return BLD.find(b => b[3] === c && b[4] === r); }
 function step(dx, dy) {
   if (walking) { clearInterval(walking); walking = null; $('hero').classList.remove('walk'); }
@@ -288,6 +328,7 @@ function walkTo(c, r) {
   }, 170);
 }
 function arrive() {
+  if (Date.now() - lastPing > 4000) ping();
   const b = tileBld(pos[0], pos[1]), p = $('pop');
   if (!b) { p.hidden = true; return; }
   const done = !!checks[b[0]];
@@ -341,6 +382,8 @@ function renderTeam() {
   const t = dayOff(0), todays = rows.filter(x => x.d === t).sort((a,b) => b.c.reduce((p,q)=>p+q,0) - a.c.reduce((p,q)=>p+q,0));
   const total = todays.reduce((a,x) => a + x.c.reduce((p,q)=>p+q,0), 0);
   $('teamSum').textContent = todays.length ? `오늘 ${todays.length}명이 기록했고, 팀이 함께 CORE ${total}개를 채웠어요.` : '아직 오늘 기록이 없어요. 첫 번째 주인공이 되어 주세요!';
+  const liveN = new Set(live.map(x => x.n));
+  $('visitSum').textContent = visitors.length ? `오늘 마을에 들른 사람: ${visitors.map(v => (liveN.has(v) ? '🟢' : '') + v).join(', ')}` : '';
   $('today').innerHTML = todays.map(x => {
     const n = x.c.reduce((a,b)=>a+b,0);
     const ic = CORES.filter((_,i) => x.c[i]).map(c => c[0]).join(' ');
@@ -393,7 +436,7 @@ $('reload').onclick = () => { loaded = false; renderTeam(); load(); };
 function start() {
   $('setup').hidden = true;
   $('who').textContent = me.n + '님'; $('reset').hidden = false;
-  renderDays(); renderGrid(); show(location.hash === '#team' ? 'team' : location.hash === '#list' ? 'me' : 'vil'); load();
+  renderDays(); renderGrid(); show(location.hash === '#team' ? 'team' : location.hash === '#list' ? 'me' : 'vil'); load(); startPing();
 }
 function renderAvs() {
   $('avs').innerHTML = AVATARS.map(a => `<button type="button" aria-pressed="${a===pickAv}">${a}</button>`).join('');
