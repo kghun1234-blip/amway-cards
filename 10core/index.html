@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 팀 10 CORE 체크</title>
+<meta name="description" content="매일 10 CORE를 체크하고 서로 응원하는 팀 공간 · 이글스 패밀리 김규헌">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 팀 10 CORE 체크">
+<meta property="og:description" content="오늘 한 것만 톡톡. 하나라도 했으면 충분해요 · 이글스 패밀리 김규헌">
+<meta property="og:url" content="https://kghun1234-blip.github.io/amway-cards/10core/">
+<meta property="og:image" content="https://kghun1234-blip.github.io/amway-cards/10core/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0e1320);--ink:light-dark(#141a26,#e8ecf5);--mute:light-dark(#5a6475,#9ea8bb);--line:light-dark(#dfe3ec,#263049);--card:light-dark(#ffffff,#141b2b);--n:#1c3766;--n2:light-dark(#e8eef8,#1b2740);--ok:light-dark(#1f7a4a,#5fd39a);--ok2:light-dark(#e5f4ea,#173326);--y:light-dark(#fff3c4,#3a3112)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto}
+.top{background:var(--n);color:#fff;padding:22px max(16px,4vw) 18px}
+h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.sub{margin:6px 0 0;font-size:15px;opacity:.9}
+.by{margin:8px 0 0;font-size:12.5px;opacity:.75}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs button{flex:1;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--n)}
+main{padding:14px max(16px,4vw) 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h2{margin:0 0 8px;font-size:18px}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=password],textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.big{height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--n);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.big:disabled{opacity:.5}
+.ghost{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.days{display:flex;gap:6px}
+.days button{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.core{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.core .e{font-size:24px;line-height:1}
+.core b{display:block;font-size:15.5px}
+.core small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.core[aria-pressed=true]{border-color:var(--ok);background:var(--ok2)}
+.core[aria-pressed=true] b::after{content:" ✓";color:var(--ok)}
+.meter{display:flex;align-items:center;gap:10px;font-weight:600}
+.meter .tr{flex:1;height:10px;border-radius:99px;background:var(--n2);overflow:hidden}
+.meter .tr i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.msg{min-height:1.5em;margin:8px 0 0;font-size:15px;color:var(--ok);font-weight:600}
+.msg.err{color:#b3261e}
+.mem{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.mem:first-of-type{border-top:0}
+.mem .nm{font-weight:700;min-width:64px}
+.mem .ic{flex:1;font-size:15px;letter-spacing:1px;word-break:break-all}
+.mem .ct{font-weight:700;color:var(--ok);white-space:nowrap}
+.mem .memo{display:block;font-size:13.5px;color:var(--mute);letter-spacing:0}
+.cheer{height:36px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--y);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+.dot{display:inline-block;width:22px;height:22px;border-radius:6px;line-height:22px;font-size:11px;font-weight:700;color:#fff}
+.hint{background:var(--y);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.vil{position:relative;width:100%;aspect-ratio:7/9;border-radius:16px;overflow:hidden;background:
+ radial-gradient(circle at 50% 50%,light-dark(#f3e7c4,#3b3420) 0 14%,transparent 15%),
+ linear-gradient(light-dark(#bfe3a5,#1f3a22),light-dark(#a6d68c,#1a3220));touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.vil .path{position:absolute;background:light-dark(#efe2bd,#3b3420);opacity:.85;border-radius:6px}
+.bld{position:absolute;width:calc(100%/7);height:calc(100%/9);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.bld .rf{font-size:clamp(24px,7.5vw,40px);line-height:1;filter:grayscale(.9) opacity(.6);transition:filter .3s,transform .3s}
+.bld .lb{font-size:clamp(9.5px,2.6vw,12px);font-weight:700;background:rgba(255,255,255,.85);color:#1c2a44;border-radius:6px;padding:0 4px;margin-top:2px;white-space:nowrap}
+.bld.on .rf{filter:none drop-shadow(0 0 8px #ffd84a) drop-shadow(0 0 3px #ffd84a);transform:scale(1.08)}
+.bld.on .lb{background:#ffd84a}
+.bld.on .lb::after{content:" ✓"}
+.plz{position:absolute;width:calc(100%/7);height:calc(100%/9);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6vw,34px);pointer-events:none}
+.av{position:absolute;width:calc(100%/7);height:calc(100%/9);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;transition:left .16s linear,top .16s linear;z-index:3}
+.av .face{font-size:clamp(22px,6.5vw,34px);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.av .tag{font-size:clamp(9px,2.5vw,11.5px);font-weight:700;background:var(--n);color:#fff;border-radius:99px;padding:0 6px;white-space:nowrap;margin-top:-2px}
+.av.mine{z-index:4}.av.mine .tag{background:#ffd84a;color:#2b2200}
+.av.mate{pointer-events:auto;cursor:pointer;opacity:.95}
+.av.mate .face{font-size:clamp(18px,5vw,26px)}
+.av.walk .face{animation:bob .32s infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.pop{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:6;cursor:default}
+.pop p{margin:0 0 10px;font-size:15.5px}
+.pop .row button{flex:1}
+.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin-top:12px}
+.pad button{border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.pad button:active{background:var(--n2)}
+.avs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.avs button{width:46px;height:46px;font-size:26px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.avs button[aria-pressed=true]{border-color:var(--n);background:var(--n2)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>우리 팀 10 CORE 체크</h1>
+  <p class="sub">오늘 한 것만 톡톡. 하나라도 했으면 충분해요.</p>
+  <p class="by">이글스 패밀리 김규헌 팀 · 개인이 만든 팀 습관 기록장(비공식)</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-vil" aria-selected="true">10 CORE 마을</button>
+    <button role="tab" id="t-me" aria-selected="false">체크 목록</button>
+    <button role="tab" id="t-team" aria-selected="false">팀 현황</button>
+  </div>
+</header>
+<main>
+  <section id="setup" class="box" hidden>
+    <h2>처음 한 번만 적어 주세요</h2>
+    <p class="mute">이 폰에 기억해 둬요. 팀 안에서 부르는 이름이면 돼요.</p>
+    <p><input type="text" id="nm" maxlength="20" placeholder="이름 (예: 김규헌)"></p>
+    <p class="mute" style="margin:0">내 캐릭터 고르기</p>
+    <div class="avs" id="avs"></div>
+    <p><input type="password" id="cd" maxlength="30" placeholder="팀 암호 (단톡방 공지 확인)"></p>
+    <button class="big" id="go">시작하기</button>
+    <p class="msg" id="setupMsg"></p>
+  </section>
+
+  <section id="vil" hidden>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><b id="vilHead">오늘의 마을</b><span class="mute" id="vilCnt">0 / 10</span></div>
+      <p class="mute" style="margin:2px 0 10px">건물을 누르면 내 캐릭터가 걸어가요. 들어가서 "했어요!"를 누르면 불이 켜져요.</p>
+      <div class="vil" id="map"></div>
+      <div class="pad">
+        <span></span><button data-d="0,-1" aria-label="위">▲</button><span></span>
+        <button data-d="-1,0" aria-label="왼쪽">◀</button><button data-d="0,1" aria-label="아래">▼</button><button data-d="1,0" aria-label="오른쪽">▶</button>
+      </div>
+      <p class="msg" id="vmsg" aria-live="polite"></p>
+    </div>
+    <p class="hint">마을의 다른 캐릭터는 오늘 기록한 팀원이에요. 마지막으로 들른 건물 앞에 서 있어요. 누르면 👏 응원이 가요.</p>
+  </section>
+
+  <section id="me" hidden>
+    <div class="box">
+      <div class="row" style="justify-content:space-between">
+        <div class="days" id="days"></div>
+        <span class="mute" id="who"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="meter"><div class="tr"><i id="bar" style="width:0"></i></div><span id="cnt">0 / 10</span></div>
+      <p style="margin:12px 0 8px"><textarea id="memo" maxlength="200" placeholder="한 줄 메모 (예: 독서 20쪽, 오늘 미팅 OO님 초대)"></textarea></p>
+      <button class="big" id="save" style="width:100%">저장하고 팀에 알리기</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+    <div class="box">
+      <h2>나의 흐름</h2>
+      <p id="streak" class="mute">기록을 불러오는 중…</p>
+    </div>
+  </section>
+
+  <section id="team" hidden>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">오늘 우리 팀</h2><button class="ghost" id="reload">새로고침</button></div>
+      <p class="mute" id="teamSum"></p>
+      <div id="today"></div>
+    </div>
+    <div class="box">
+      <h2>최근 7일</h2>
+      <p class="mute">칸의 숫자 = 그날 체크한 CORE 수. 색이 진할수록 많이 했어요.</p>
+      <div style="overflow-x:auto"><table id="week"></table></div>
+    </div>
+    <p class="hint">👏 응원은 누구나 몇 번이든 눌러도 돼요. 비교보다 서로 박수 쳐 주는 곳이에요.</p>
+  </section>
+
+  <section id="notReady" class="box" hidden>
+    <h2>팀 기록장 연결 준비 중</h2>
+    <p class="mute">팀 기록을 모으는 시트 연결이 아직이에요. 곧 열릴 거예요.</p>
+  </section>
+  <p style="text-align:center"><button class="ghost" id="reset" hidden>이름·암호 다시 입력</button></p>
+</main>
+<footer>만든 사람: 이글스 패밀리 김규헌 · 팀 습관 기록용 비공식 자료</footer>
+</div>
+<script>
+// 구글 Apps Script 웹 앱 주소 (/exec). 비어 있으면 "연결 준비 중" 화면.
+const API = 'https://script.google.com/macros/s/AKfycby3bVzeD8Wtbt9Sg38XH9KiKLVXvnOC3jdRqefncXnRC_UkKpIlsyfy5EifIWvDcfd3/exec';
+const CORES = [
+  ['💪','체력','운동·걷기·스트레칭'],
+  ['📖','독서','몇 쪽이라도 읽기'],
+  ['🎧','음원','강의·성공스토리 듣기'],
+  ['🤝','미팅','미팅·세미나 참석'],
+  ['🧴','제품애용','내 제품 100% 쓰기'],
+  ['🛒','소비자클럽','애용자 안부·팔로우업'],
+  ['🗣️','STP','사업 설명 1회'],
+  ['☎️','상담','스폰서·파트너와 상담'],
+  ['🌱','신뢰','약속 지키기·먼저 연락'],
+  ['💬','S-COM','단톡·공부방 함께하기']
+];
+// 마을 건물: [CORE 번호, 이모지, 건물 이름, 열, 행, 물어보는 말]
+const BLD = [
+  [0,'🏋️','헬스장',0,0,'오늘 몸을 움직였나요? 걷기도 좋아요.'],
+  [1,'📚','도서관',3,0,'오늘 몇 쪽이라도 읽었나요?'],
+  [2,'🎧','음원 카페',6,0,'오늘 강의나 성공스토리를 들었나요?'],
+  [3,'🏛️','미팅홀',0,3,'오늘 미팅·세미나에 함께했나요?'],
+  [4,'🏠','우리 집',6,3,'오늘 우리 제품을 즐겁게 썼나요?'],
+  [5,'🛍️','소비자 클럽',0,6,'오늘 애용자 한 분께 안부를 전했나요?'],
+  [6,'🎤','STP 무대',6,6,'오늘 사업 이야기를 나눴나요?'],
+  [7,'☕','상담 카페',1,8,'오늘 스폰서·파트너와 이야기했나요?'],
+  [8,'🌳','신뢰의 나무',3,8,'오늘 약속을 지키거나 먼저 연락했나요?'],
+  [9,'📡','S-COM 탑',5,8,'오늘 단톡·공부방에 함께했나요?']
+];
+const PLAZA = [3,4], COLS = 7, ROWS = 9;
+const AVATARS = ['🦅','🐯','🐻','🐰','🦊','🐼','🐶','🐱','🐧','🦁','🐨','🐹'];
+const CHEERS = ['오늘도 한 걸음! 👏','기록한 것만으로 대단해요 🌱','꾸준함이 실력이에요 💪','팀이 같이 걷고 있어요 🤝'];
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dayOff = k => { const d = new Date(); d.setDate(d.getDate()-k); return ymd(d); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me = JSON.parse(localStorage.getItem('core10-me') || 'null');
+let pos = PLAZA.slice(), walking = null, saveTimer = null, curTab = 'vil', pickAv = AVATARS[0];
+let rows = [], sel = 0, checks = new Array(10).fill(0), loaded = false;
+
+async function api(method, body, q) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = method === 'GET'
+      ? await fetch(API + '?' + new URLSearchParams(q), {signal: ctl.signal})
+      : await fetch(API, {method:'POST', body: JSON.stringify(body), headers:{'Content-Type':'text/plain;charset=utf-8'}, signal: ctl.signal});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+function show(tab) {
+  curTab = tab;
+  ['vil','me','team'].forEach(k => { $('t-'+k).setAttribute('aria-selected', tab === k); $(k).hidden = tab !== k; });
+  if (tab === 'team') renderTeam();
+  if (tab === 'vil') { if (sel) { sel = 0; renderDays(); fillFromRows(); } renderVillage(); }
+}
+
+/* ---------- 10 CORE 마을 ---------- */
+const cell = (c, r) => `left:${(c/COLS*100).toFixed(3)}%;top:${(r/ROWS*100).toFixed(3)}%`;
+function mapStatic() {
+  const paths = [[0,1,7,1],[0,4,7,1],[0,7,7,1],[3,0,1,9],[0,0,1,9],[6,0,1,9]]
+    .map(([c,r,w,h]) => `<div class="path" style="left:${c/COLS*100+1.2}%;top:${r/ROWS*100+1.2}%;width:${w/COLS*100-2.4}%;height:${h/ROWS*100-2.4}%"></div>`).join('');
+  $('map').innerHTML = paths + `<div class="plz" style="${cell(...PLAZA)}">⛲</div>` +
+    BLD.map(b => `<div class="bld" id="b${b[0]}" style="${cell(b[3],b[4])}"><span class="rf">${b[1]}</span><span class="lb">${b[2]}</span></div>`).join('') +
+    `<div id="mates"></div><div class="av mine" id="hero"><span class="face"></span><span class="tag"></span></div><div class="pop" id="pop" hidden></div>`;
+  $('map').onclick = e => {
+    if (e.target.closest('.pop') || e.target.closest('.mate')) return;
+    const r = $('map').getBoundingClientRect();
+    const c = Math.min(COLS-1, Math.floor((e.clientX - r.left) / r.width * COLS));
+    const w = Math.min(ROWS-1, Math.floor((e.clientY - r.top) / r.height * ROWS));
+    walkTo(c, w);
+  };
+  document.querySelectorAll('.pad button').forEach(b => b.onclick = () => { const [dx,dy] = b.dataset.d.split(',').map(Number); step(dx, dy); });
+}
+function placeHero() {
+  const h = $('hero'); h.style.left = (pos[0]/COLS*100) + '%'; h.style.top = (pos[1]/ROWS*100) + '%';
+  h.querySelector('.face').textContent = me.av || AVATARS[0]; h.querySelector('.tag').textContent = me.n;
+}
+function renderVillage() {
+  if (!$('hero')) mapStatic();
+  placeHero();
+  BLD.forEach(b => $('b'+b[0]).classList.toggle('on', !!checks[b[0]]));
+  const n = checks.reduce((a,b)=>a+b,0);
+  $('vilCnt').textContent = n + ' / 10'; $('vilHead').textContent = n === 10 ? '마을 전체에 불이 켜졌어요! 🎉' : '오늘의 마을';
+  // 팀원 캐릭터
+  const t = dayOff(0), mates = rows.filter(x => x.d === t && x.n !== me.n);
+  const spots = {};
+  $('mates').innerHTML = mates.map(x => {
+    let last = -1; x.c.forEach((v,i) => { if (v) last = i; });
+    const b = last >= 0 ? BLD[last] : null;
+    // 건물(또는 분수) 바로 옆 빈 칸에 서기
+    const bc = b ? b[3] : PLAZA[0], br = b ? b[4] : PLAZA[1];
+    const free = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,2],[2,0],[-2,0],[0,-2]]
+      .map(([dx,dy]) => [bc+dx, br+dy]).filter(([c,r]) => c >= 0 && r >= 0 && c < COLS && r < ROWS && !tileBld(c,r) && !spots[c+','+r]);
+    const [c, r] = free[0] || [bc, br]; spots[c+','+r] = 1;
+    const cnt = x.c.reduce((a,v)=>a+v,0);
+    return `<div class="av mate" data-n="${esc(x.n)}" style="${cell(c,r)}" title="눌러서 응원"><span class="face">${esc(x.av || '🙂')}</span><span class="tag">${esc(x.n)} ${cnt}</span></div>`;
+  }).join('');
+  $('mates').querySelectorAll('.mate').forEach(el => el.onclick = e => { e.stopPropagation(); cheer(el.dataset.n, $('vmsg')); });
+}
+function tileBld(c, r) { return BLD.find(b => b[3] === c && b[4] === r); }
+function step(dx, dy) {
+  if (walking) { clearInterval(walking); walking = null; $('hero').classList.remove('walk'); }
+  const c = pos[0]+dx, r = pos[1]+dy; if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return;
+  pos = [c, r]; placeHero(); arrive();
+}
+function walkTo(c, r) {
+  if (walking) clearInterval(walking);
+  $('pop').hidden = true; $('hero').classList.add('walk');
+  walking = setInterval(() => {
+    if (pos[0] === c && pos[1] === r) { clearInterval(walking); walking = null; $('hero').classList.remove('walk'); arrive(); return; }
+    if (pos[0] !== c) pos[0] += Math.sign(c - pos[0]); else pos[1] += Math.sign(r - pos[1]);
+    placeHero();
+  }, 170);
+}
+function arrive() {
+  const b = tileBld(pos[0], pos[1]), p = $('pop');
+  if (!b) { p.hidden = true; return; }
+  const done = !!checks[b[0]];
+  p.innerHTML = `<p><b>${b[1]} ${b[2]}</b> · ${CORES[b[0]][1]}<br>${done ? '오늘 이미 불을 켰어요 ✓ 멋져요!' : b[5]}</p>` +
+    `<div class="row">${done ? '<button class="ghost" data-v="0">체크 취소</button><button class="big" data-v="x">좋아요</button>' : '<button class="ghost" data-v="x">아직이에요</button><button class="big" data-v="1">했어요! ✓</button>'}</div>`;
+  p.hidden = false;
+  p.querySelectorAll('button').forEach(btn => btn.onclick = e => {
+    e.stopPropagation(); const v = btn.dataset.v; p.hidden = true;
+    if (v === 'x') { if (!done) $('vmsg').textContent = '괜찮아요. 오늘 안에 다시 들러도 돼요 🌱'; return; }
+    checks[b[0]] = +v; renderGrid(); renderVillage();
+    const n = checks.reduce((a,c)=>a+c,0);
+    $('vmsg').className = 'msg';
+    $('vmsg').textContent = +v ? (n === 10 ? '10 CORE 완성! 오늘 정말 멋진 하루예요 🎉' : `${b[2]}에 불이 켜졌어요! ` + CHEERS[n % CHEERS.length]) : '체크를 취소했어요.';
+    queueSave();
+  });
+}
+function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveNow($('vmsg'), true), 700); }
+async function cheer(name, msgEl) {
+  const t = dayOff(0), r = rows.find(x => x.d === t && x.n === name); if (!r) return;
+  r.cheer = (r.cheer || 0) + 1;
+  if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = `${name}님께 👏 응원을 보냈어요!`; }
+  try { await api('POST', {a:'cheer', code: me.c, d: t, n: name}); } catch(e) {}
+  if (curTab === 'team') renderTeam();
+}
+
+function renderDays() {
+  $('days').innerHTML = ['오늘','어제'].map((l,i) => `<button aria-pressed="${i===sel}" data-k="${i}">${l}</button>`).join('');
+  $('days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.k; fillFromRows(); renderDays(); });
+}
+function renderGrid() {
+  $('grid').innerHTML = CORES.map((c,i) => `<button class="core" aria-pressed="${!!checks[i]}" data-i="${i}"><span class="e">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></button>`).join('');
+  $('grid').querySelectorAll('.core').forEach(b => b.onclick = () => { const i = +b.dataset.i; checks[i] = checks[i] ? 0 : 1; renderGrid(); });
+  const n = checks.reduce((a,b) => a+b, 0);
+  $('bar').style.width = (n*10) + '%'; $('cnt').textContent = n + ' / 10';
+}
+function fillFromRows() {
+  const r = rows.find(x => x.d === dayOff(sel) && x.n === me.n);
+  checks = r ? r.c.slice() : new Array(10).fill(0);
+  $('memo').value = r ? r.m : '';
+  renderGrid();
+}
+function renderStreak() {
+  const mine = new Set(rows.filter(x => x.n === me.n && x.c.some(Boolean)).map(x => x.d));
+  let s = 0; for (let k = mine.has(dayOff(0)) ? 0 : 1; mine.has(dayOff(k)); k++) s++;
+  const week = [...Array(7)].filter((_,k) => mine.has(dayOff(k))).length;
+  $('streak').textContent = s ? `${s}일 연속 기록 중! 최근 7일 중 ${week}일 기록했어요.` : (week ? `최근 7일 중 ${week}일 기록했어요. 오늘 하나만 체크해도 다시 연속이 시작돼요.` : '오늘 첫 체크로 시작해 볼까요? 하나면 충분해요.');
+}
+function shade(n) { if (!n) return 'background:var(--n2);color:var(--mute)'; const a = 0.35 + n*0.065; return `background:rgba(31,122,74,${a.toFixed(2)})`; }
+function renderTeam() {
+  if (!loaded) { $('teamSum').textContent = '불러오는 중…'; return; }
+  const t = dayOff(0), todays = rows.filter(x => x.d === t).sort((a,b) => b.c.reduce((p,q)=>p+q,0) - a.c.reduce((p,q)=>p+q,0));
+  const total = todays.reduce((a,x) => a + x.c.reduce((p,q)=>p+q,0), 0);
+  $('teamSum').textContent = todays.length ? `오늘 ${todays.length}명이 기록했고, 팀이 함께 CORE ${total}개를 채웠어요.` : '아직 오늘 기록이 없어요. 첫 번째 주인공이 되어 주세요!';
+  $('today').innerHTML = todays.map(x => {
+    const n = x.c.reduce((a,b)=>a+b,0);
+    const ic = CORES.filter((_,i) => x.c[i]).map(c => c[0]).join(' ');
+    return `<div class="mem"><span class="nm">${esc(x.n)}</span><span class="ic">${ic || '·'}${x.m ? `<span class="memo">${esc(x.m)}</span>` : ''}</span><span class="ct">${n}</span><button class="cheer" data-n="${esc(x.n)}">👏 ${x.cheer||''}</button></div>`;
+  }).join('');
+  $('today').querySelectorAll('.cheer').forEach(b => b.onclick = () => { b.disabled = true; cheer(b.dataset.n, null); });
+  const names = [...new Set(rows.map(x => x.n))].sort((a,b) => a.localeCompare(b,'ko'));
+  const ds = [...Array(7)].map((_,k) => dayOff(6-k));
+  $('week').innerHTML = `<tr><th>이름</th>${ds.map(d => `<th>${+d.slice(8)}일</th>`).join('')}</tr>` + names.map(nm =>
+    `<tr><td>${esc(nm)}</td>${ds.map(d => { const r = rows.find(x => x.d === d && x.n === nm); const n = r ? r.c.reduce((a,b)=>a+b,0) : 0; return `<td><span class="dot" style="${shade(n)}">${n||''}</span></td>`; }).join('')}</tr>`).join('');
+}
+
+async function load() {
+  try {
+    const r = await api('GET', null, {code: me.c, days: 21});
+    if (!r.ok) { if (r.err === 'code') { $('msg').textContent = '팀 암호가 달라요. 아래 버튼으로 다시 입력해 주세요.'; $('msg').className = 'msg err'; } return; }
+    rows = r.rows; loaded = true; fillFromRows(); renderStreak(); if (curTab === 'team') renderTeam(); if (curTab === 'vil') renderVillage();
+    const mine = rows.find(x => x.d === dayOff(0) && x.n === me.n); if (mine && mine.cheer) { $('vmsg').className = 'msg'; $('vmsg').textContent = `오늘 팀에게 👏 ${mine.cheer}번 응원 받았어요!`; }
+  } catch (e) { $('streak').textContent = '기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; }
+}
+
+$('save').onclick = () => saveNow($('msg'), false);
+async function saveNow(msgEl, quiet) {
+  $('save').disabled = true; msgEl.className = 'msg'; if (!quiet) msgEl.textContent = '저장 중…';
+  const body = {a:'save', code: me.c, d: dayOff(sel), n: me.n, c: checks.slice(), m: $('memo').value.trim(), av: me.av || ''};
+  try {
+    const r = await api('POST', body);
+    if (!r.ok) throw new Error(r.err);
+    const i = rows.findIndex(x => x.d === body.d && x.n === me.n);
+    const row = {d: body.d, n: me.n, c: body.c, m: body.m, av: body.av, cheer: i >= 0 ? rows[i].cheer : 0};
+    if (i >= 0) rows[i] = row; else rows.push(row);
+    const n = body.c.reduce((a,b)=>a+b,0);
+    if (!quiet) msgEl.textContent = n ? `${n}개 저장! ` + CHEERS[Math.floor(Math.random()*CHEERS.length)] : '저장했어요. 내일 하나부터 다시 해요 🌱';
+    renderStreak();
+  } catch (e) {
+    msgEl.className = 'msg err';
+    msgEl.textContent = e.message === 'code' ? '팀 암호가 달라요. 아래 버튼으로 다시 입력해 주세요.' : '저장이 안 됐어요. 인터넷 확인 후 다시 시도해 주세요.';
+  }
+  $('save').disabled = false;
+}
+$('go').onclick = () => {
+  const n = $('nm').value.trim(), c = $('cd').value.trim();
+  if (!n || !c) { $('setupMsg').className = 'msg err'; $('setupMsg').textContent = '이름과 팀 암호를 모두 적어 주세요.'; return; }
+  me = {n, c, av: pickAv}; localStorage.setItem('core10-me', JSON.stringify(me)); start();
+};
+$('reset').onclick = () => { localStorage.removeItem('core10-me'); location.reload(); };
+$('t-vil').onclick = () => show('vil'); $('t-me').onclick = () => show('me'); $('t-team').onclick = () => show('team');
+$('reload').onclick = () => { loaded = false; renderTeam(); load(); };
+
+function start() {
+  $('setup').hidden = true;
+  $('who').textContent = me.n + '님'; $('reset').hidden = false;
+  renderDays(); renderGrid(); show(location.hash === '#team' ? 'team' : location.hash === '#list' ? 'me' : 'vil'); load();
+}
+function renderAvs() {
+  $('avs').innerHTML = AVATARS.map(a => `<button type="button" aria-pressed="${a===pickAv}">${a}</button>`).join('');
+  $('avs').querySelectorAll('button').forEach(b => b.onclick = () => { pickAv = b.textContent; renderAvs(); });
+}
+renderAvs();
+if (!API) { $('notReady').hidden = false; document.querySelector('.tabs').hidden = true; }
+else if (!me) { $('setup').hidden = false; document.querySelector('.tabs').hidden = true; }
+else start();
+$('go').addEventListener('click', () => { document.querySelector('.tabs').hidden = false; });
+</script>
+</body>
+</html>
