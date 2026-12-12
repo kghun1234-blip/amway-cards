@@ -174,6 +174,69 @@ html.bigtxt body{zoom:1.15}
 .tabs button{white-space:nowrap;padding:0}
 html.bigtxt .tabs button{font-size:14.5px}
 html.bigtxt #cnt{font-size:50px}
+/* ---------- v3: 살아 있는 마을 ---------- */
+.vil{background:linear-gradient(#CFEACB,#A9D8AE)}
+.vil.eve{background:linear-gradient(#FFDDB8,#B7D8A6)}
+.vil.night{background:linear-gradient(#123B4A,#0E3A2B)}
+.vil.night .path{background:#2C5F57;opacity:.8}
+.vil.eve .path{background:#FFF3DF}
+.bld .rf,.bld.on .rf{width:100%;aspect-ratio:auto;background:none;border-radius:0;display:block;box-shadow:none;transform:none}
+.bld .rf svg{display:block;width:100%;overflow:visible}
+.bld .lb{margin-top:-4px;position:relative;z-index:1}
+.hs-roof{fill:#B8C4BD;stroke:#B8C4BD;transition:fill .4s,stroke .4s}.hs-wall{fill:#FFFDF7;transition:fill .4s}.hs-win{fill:#C9D6DC;transition:fill .4s}.hs-door{fill:#B8C4BD;transition:fill .4s}.hs-glow{display:none}
+.bld.on .hs-roof{fill:var(--roof);stroke:var(--roof)}.bld.on .hs-door{fill:var(--roof)}.bld.on .hs-win{fill:#FFD86B}
+.vil.night .hs-wall{fill:#587A72}.vil.night .hs-roof{fill:#3F6B62;stroke:#3F6B62}.vil.night .hs-win{fill:#35585A}.vil.night .hs-door{fill:#3F6B62}
+.vil.night .bld.on .hs-wall{fill:#F3E9D2}.vil.night .bld.on .hs-roof{fill:var(--roof);stroke:var(--roof)}.vil.night .bld.on .hs-door{fill:var(--roof)}.vil.night .bld.on .hs-win{fill:#FFD86B}
+.vil.night .bld.on .hs-glow{display:block}
+.vil.night .bld.on .lb{background:#E7C97F;color:#12241C}
+.deco{position:absolute;width:calc(100%/7);height:calc(100%/9);display:grid;place-items:center;font-size:clamp(12px,4vw,18px);pointer-events:none;opacity:0;transform:scale(.2);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.deco.on{opacity:1;transform:none}
+.vil .nt{display:none}.vil.night .nt{display:inline}.vil.night .dy{display:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#FBF6EC;display:none;pointer-events:none;animation:pulse 3s infinite}
+.vil.night .star{display:block}
+.ttree{position:absolute;left:calc(100%/7*2.5);width:calc(100%/7*2);top:calc(100%/9*2.55);height:calc(100%/9*2.4);pointer-events:none;z-index:2;display:flex;align-items:flex-end;justify-content:center}
+.ttree svg{height:100%;overflow:visible;transform-origin:50% 100%;transform:scale(var(--g,.6));transition:transform .8s}
+.ttree .fr{opacity:0;transition:opacity .6s}.ttree .fr.on{opacity:1}
+.ttree .tglow{display:none}.vil.night .ttree .tglow{display:block}
+.bub{position:absolute;bottom:92%;left:50%;transform:translateX(-50%);z-index:7;background:#fff;color:#12241C;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.22);white-space:nowrap;animation:pin .35s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.tt .tg{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 10px;gap:10px}
+.tt .tg small{display:block;font-size:14.5px;color:var(--mute);font-weight:600}
+.tt .tg b{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.tt .tg b .ttG{font-size:17px;font-weight:700;color:var(--mute);letter-spacing:-.02em}
+.tt .tg em{font-style:normal;font-size:15px;font-weight:700;color:var(--ok);white-space:nowrap;padding-bottom:4px}
+.tt .tr i{background:#2E8B57}
+/* ---------- v3: 내 성장 기록 ---------- */
+.lv{display:flex;gap:16px;align-items:center}
+.lv .ic{flex:none;width:86px;height:86px;border-radius:28px;background:var(--okbg);display:grid;place-items:center;font-size:46px}
+.lv b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.lv small{display:block;font-size:14.5px;color:var(--mute)}
+.lv small u{text-decoration:none;font-weight:800;color:var(--ok)}
+.bd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:14px}
+.bd div{text-align:center;font-size:13px;font-weight:700;line-height:1.25}
+.bd i{font-style:normal;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--note);font-size:30px;margin-bottom:6px;box-shadow:inset 0 0 0 2.5px #E7C97F}
+.bd .off{color:#A9B2AC}.bd .off i{background:var(--soft);box-shadow:none;filter:grayscale(1);opacity:.45}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.cal div{aspect-ratio:1;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--soft)}
+.cal .h{color:var(--mute);background:none;aspect-ratio:auto;font-size:13px}
+.cal .x{background:none}.cal .z{color:#B9B3A3}.cal .ft{color:#CFC9BA;opacity:.7}
+.cal .td{box-shadow:0 0 0 2.5px var(--pop)}
+/* ---------- v3: 알림 · 응원 한마디 ---------- */
+.al{display:flex;gap:14px;align-items:center}
+.al .ic{flex:none;width:56px;height:56px;border-radius:18px;background:var(--note);display:grid;place-items:center;font-size:28px}
+.al b{font-size:18px;font-weight:800}
+.al .big{margin-left:auto;flex:none;min-height:48px;padding:0 18px;font-size:16px}
+#cheerSheet{position:fixed;inset:0;z-index:25;background:rgba(14,58,43,.55);display:flex;align-items:flex-end;justify-content:center}
+.csheet{width:100%;max-width:720px;background:var(--card);border-radius:28px 28px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.csheet>b{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.chips button{min-height:62px;border-radius:18px;border:0;background:var(--tile);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.chips button:active{background:var(--pri);color:var(--priink)}
+.csheet .ghost{width:100%;height:52px;font-size:16.5px}
+.inb{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16.5px;font-weight:700}
+.inb:first-of-type{border-top:0}
+.inb i{font-style:normal;font-size:30px;flex:none}
+.inb small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -231,6 +294,7 @@ html.bigtxt #cnt{font-size:50px}
       </div>
       <p class="msg" id="vmsg" aria-live="polite"></p>
     </div>
+    <div class="box tt"><div class="tg"><div><small class="ttL"></small><b><span class="ttN">0</span> <span class="ttG"></span></b></div><em class="ttF"></em></div><div class="tr"><i style="width:0"></i></div><p class="mute ttH" style="margin:10px 0 0"></p></div>
     <p class="hint">🟢 마을에는 <b>지금 들어와 있는</b> 팀원만 보여요(실시간으로 움직여요). 누르면 👏 응원이 가요. 오늘 기록한 사람 전체는 팀 현황에서 볼 수 있어요.</p>
   </section>
 
@@ -262,7 +326,15 @@ html.bigtxt #cnt{font-size:50px}
       <span class="fl">🔥</span>
       <p id="streak">기록을 불러오는 중…</p>
     </div>
-    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="box">
+      <div class="lv"><span class="ic" id="lvIc">🌰</span><div><small id="lvStep">나의 단계</small><b id="lvName">씨앗</b><small id="lvPath"></small></div></div>
+      <div class="tr" style="margin-top:16px"><i id="lvBar" style="width:0;background:#2E8B57"></i></div>
+      <p class="mute" id="lvNext" style="margin:10px 0 0"></p>
+    </div>
+    <div class="box"><h2 id="bdTitle">모은 배지</h2><div class="bd" id="bd"></div></div>
+    <div class="box"><h2 id="calTitle">이번 달 달력</h2><p class="mute" style="margin:0">색이 진할수록 많이 한 날이에요.</p><div class="cal" id="cal"></div></div>
+    <div class="box" id="inbox" hidden><h2>받은 응원</h2><div id="inboxList"></div></div>
+    <div class="box al"><span class="ic">🔔</span><div><b>매일 저녁 9시 알림</b><br><span class="mute">폰 달력에 넣어 두면 매일 알려 줘요</span></div><button class="big" type="button" id="remind">넣기</button></div>
   </section>
 
   <section id="team" hidden>
@@ -272,6 +344,7 @@ html.bigtxt #cnt{font-size:50px}
       <p class="mute" id="visitSum" style="margin-top:-4px"></p>
       <div id="today"></div>
     </div>
+    <div class="box tt"><div class="tg"><div><small class="ttL"></small><b><span class="ttN">0</span> <span class="ttG"></span></b></div><em class="ttF"></em></div><div class="tr"><i style="width:0"></i></div><p class="mute ttH" style="margin:10px 0 0"></p></div>
     <div class="box">
       <h2 id="monTitle">이번 달 10 CORE 순위</h2>
       <p class="mute">이번 달 1일부터 오늘까지 체크한 CORE를 모두 더했어요. 같으면 기록한 날이 많은 사람이 앞이에요.</p>
@@ -292,6 +365,8 @@ html.bigtxt #cnt{font-size:50px}
   </section>
   <p style="text-align:center"><button class="ghost" id="reset" hidden>이름·암호 다시 입력</button></p>
 </main>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="cheerSheet" hidden><div class="csheet"><b id="csWho"></b><div class="chips" id="csChips"></div><button class="ghost" type="button" id="csClose">닫기</button></div></div>
 <div id="party" hidden><div class="pcard"><div class="pemo">🎉</div><h2>10 CORE 완성!</h2><p><b id="partyWho"></b> 오늘 열 가지를 모두 해냈어요.<br>정말 멋져요!</p><button class="big" type="button" id="partyShare">💬 단톡에 자랑하기</button><button class="ghost" type="button" id="partyClose">닫기</button></div></div>
 <footer>운영자: 프리덤 그룹 / 이글스 패밀리 김규헌</footer>
 </div>
@@ -336,7 +411,7 @@ const dayOff = k => { const d = new Date(); d.setDate(d.getDate()-k); return ymd
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let me = JSON.parse(localStorage.getItem('core10-me') || 'null');
 let live = [], visitors = [], pingTimer = null, lastPing = 0, pingN = 0;
-let pos = PLAZA.slice(), walking = null, saveTimer = null, curTab = 'me', pickAv = AVATARS[0];
+let pos = [3, 5], walking = null, saveTimer = null, curTab = 'me', pickAv = AVATARS[0];
 let rows = [], sel = 0, checks = new Array(10).fill(0), loaded = false;
 
 async function api(method, body, q) {
@@ -364,8 +439,10 @@ const cell = (c, r) => `left:${(c/COLS*100).toFixed(3)}%;top:${(r/ROWS*100).toFi
 function mapStatic() {
   const paths = [[0,1,7,1],[0,4,7,1],[0,7,7,1],[3,0,1,9],[0,0,1,9],[6,0,1,9]]
     .map(([c,r,w,h]) => `<div class="path" style="left:${c/COLS*100+1.2}%;top:${r/ROWS*100+1.2}%;width:${w/COLS*100-2.4}%;height:${h/ROWS*100-2.4}%"></div>`).join('');
-  $('map').innerHTML = paths + `<div class="plz" style="${cell(...PLAZA)}">⛲</div>` +
-    BLD.map(b => `<div class="bld" id="b${b[0]}" style="${cell(b[3],b[4])}"><span class="rf">${b[1]}</span><span class="lb">${b[2]}</span></div>`).join('') +
+  $('map').innerHTML = [...Array(24)].map((_, i) => `<i class="star" style="left:${(i*37+5)%96}%;top:${(i*53+7)%94}%;animation-delay:${-(i%7)*.4}s"></i>`).join('') + paths +
+    FLOWER_AT.map(([c, r], i) => `<div class="deco" style="${cell(c,r)}"><span class="dy">${FLOWERS[i%4]}</span><span class="nt">✨</span></div>`).join('') +
+    `<div class="ttree" id="ttree">${treeSvg()}</div>` +
+    BLD.map(b => `<div class="bld" id="b${b[0]}" style="${cell(b[3],b[4])};--roof:${ROOF[b[0]]}"><span class="rf">${houseSvg(b[1])}</span><span class="lb">${b[2]}</span></div>`).join('') +
     `<div id="mates"></div><div class="av mine" id="hero"><span class="face"></span><span class="tag"></span></div><div class="pop" id="pop" hidden></div>`;
   $('map').onclick = e => {
     if (e.target.closest('.pop') || e.target.closest('.mate')) return;
@@ -547,16 +624,18 @@ function arrive() {
 function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveNow($('vmsg'), true), 700); }
 const cheeredKey = () => 'core10-cheer-' + dayOff(0);
 const cheered = () => JSON.parse(localStorage.getItem(cheeredKey()) || '[]');
-async function cheer(name, msgEl) {
+async function cheer(name, msgEl, phrase) {
   const t = dayOff(0), r = rows.find(x => x.d === t && x.n === name);
-  const say = (m) => { if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = m; } };
+  const say = (m) => { if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = m; } else toast(m); };
   if (name === me.n) { say('내 캐릭터예요. 응원은 팀원에게 보내 주세요 😊'); return; }
   if (!r) { say(`${name}님은 오늘 아직 기록이 없어요. 기록하면 응원할 수 있어요.`); return; }
   if (cheered().includes(name)) { say(`${name}님께는 오늘 이미 👏 응원을 보냈어요. 내일 또 보내 주세요!`); return; }
+  if (!phrase) { openCheer(name, msgEl); return; }
   localStorage.setItem(cheeredKey(), JSON.stringify(cheered().concat(name)));
   r.cheer = (r.cheer || 0) + 1;
-  say(`${name}님께 👏 응원을 보냈어요!`);
-  try { const res = await api('POST', {a:'cheer', code: me.c, d: t, n: name, from: me.n}); if (!res.ok && res.err === 'dup') { r.cheer--; say(`${name}님께는 오늘 이미 👏 응원을 보냈어요.`); } } catch(e) {}
+  say(`${name}님께 "${phrase}" 응원을 보냈어요!`);
+  bubble([...document.querySelectorAll('#mates .av')].find(e => e.dataset.n === name), phrase, 5000);
+  try { const res = await api('POST', {a:'cheer', code: me.c, d: t, n: name, from: me.n, msg: phrase}); if (!res.ok && res.err === 'dup') { r.cheer--; say(`${name}님께는 오늘 이미 👏 응원을 보냈어요.`); } } catch(e) {}
   if (curTab === 'team') renderTeam();
 }
 
@@ -579,7 +658,7 @@ function fillFromRows() {
 function renderStreak() {
   const mine = new Set(rows.filter(x => x.n === me.n && x.c.some(Boolean)).map(x => x.d));
   let s = 0; for (let k = mine.has(dayOff(0)) ? 0 : 1; mine.has(dayOff(k)); k++) s++;
-  streakN = s; renderGoals();
+  streakN = s; renderGoals(); renderGrowth();
   const week = [...Array(7)].filter((_,k) => mine.has(dayOff(k))).length;
   $('streak').textContent = s ? `${s}일 연속 기록 중! 최근 7일 중 ${week}일 기록했어요.` : (week ? `최근 7일 중 ${week}일 기록했어요. 오늘 하나만 체크해도 다시 연속이 시작돼요.` : '오늘 첫 체크로 시작해 볼까요? 하나면 충분해요.');
 }
@@ -597,7 +676,7 @@ function renderTeam() {
     const ic = CORES.filter((_,i) => x.c[i]).map(c => c[0]).join(' ');
     return `<div class="mem"><span class="nm">${esc(x.n)}</span><span class="ic">${ic || '·'}${x.m ? `<span class="memo">${esc(x.m)}</span>` : ''}</span><span class="ct">${n}</span><button class="cheer" data-n="${esc(x.n)}" ${x.n === me.n || cheered().includes(x.n) ? 'disabled' : ''}>👏 ${x.cheer||''}${cheered().includes(x.n) ? ' ✓' : ''}</button></div>`;
   }).join('');
-  $('today').querySelectorAll('.cheer').forEach(b => b.onclick = () => { b.disabled = true; cheer(b.dataset.n, null); });
+  $('today').querySelectorAll('.cheer').forEach(b => b.onclick = () => cheer(b.dataset.n, null));
   const names = [...new Set(rows.map(x => x.n))].sort((a,b) => a.localeCompare(b,'ko'));
   const ds = [...Array(7)].map((_,k) => dayOff(6-k));
   $('week').innerHTML = `<tr><th>이름</th>${ds.map(d => `<th>${+d.slice(8)}일</th>`).join('')}</tr>` + names.map(nm =>
@@ -606,9 +685,9 @@ function renderTeam() {
 
 async function load() {
   try {
-    const r = await api('GET', null, {code: me.c, days: 40});
+    const r = await api('GET', null, {code: me.c, days: 60});
     if (!r.ok) { if (r.err === 'code') { localStorage.removeItem('core10-me'); alert_reset(); } return; }
-    rows = r.rows; loaded = true; fillFromRows(); renderStreak(); if (curTab === 'team') renderTeam(); if (curTab === 'vil') renderVillage();
+    rows = r.rows; loaded = true; INBOX = r.cheers || []; setBase(r.tot); fillFromRows(); renderStreak(); if (curTab === 'team') renderTeam(); if (curTab === 'vil') renderVillage();
     const mine = rows.find(x => x.d === dayOff(0) && x.n === me.n); if (mine && mine.cheer) { $('vmsg').className = 'msg'; $('vmsg').textContent = `오늘 팀에게 👏 ${mine.cheer}번 응원 받았어요!`; }
   } catch (e) { $('streak').textContent = '기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; }
 }
@@ -775,6 +854,118 @@ $('party').onclick = e => { if (e.target === $('party')) $('party').hidden = tru
 const fsSet = on => { document.documentElement.classList.toggle('bigtxt', on); $('fs').textContent = on ? '글자 보통' : '글자 크게'; $('fs').setAttribute('aria-pressed', on); };
 fsSet(localStorage.getItem('core10-big') === '1');
 $('fs').onclick = () => { const on = !document.documentElement.classList.contains('bigtxt'); localStorage.setItem('core10-big', on ? '1' : '0'); fsSet(on); };
+/* ---------- 살아 있는 마을: 집 그림 · 낮과 밤 · 꽃 · 팀 나무 ---------- */
+const ROOF = ['#FF6A4D','#5B8DEF','#9B7BE8','#E7A93F','#FF8FA3','#2FB58A','#F0704F','#B9824F','#3FA66B','#4AA8D8'];
+const FLOWERS = ['🌷','🌼','🌸','🌻'];
+const FLOWER_AT = [[1,2],[5,2],[2,3],[4,5],[1,5],[5,6],[2,6],[4,2],[5,3],[1,6]];
+const TEAM_GOAL_PER = 100; // 한 사람당 한 달 목표(개). 팀 목표 = 사람 수 × 이 숫자 (최소 3명 기준)
+const HEART = 'M50,92 C30,78 12,62 12,44 C12,30 22,22 33,22 C41,22 47,27 50,33 C53,27 59,22 67,22 C78,22 88,30 88,44 C88,62 70,78 50,92 Z';
+function houseSvg(emo) {
+  return `<svg viewBox="0 0 60 56"><circle class="hs-glow" cx="30" cy="34" r="30" fill="#FFD86B" opacity=".22"/><ellipse cx="30" cy="52" rx="24" ry="4" fill="rgba(0,0,0,.12)"/><rect class="hs-wall" x="10" y="26" width="40" height="26" rx="4"/><path class="hs-roof" d="M4,28 L30,8 L56,28 Z" stroke-width="4" stroke-linejoin="round"/><rect class="hs-win" x="15" y="32" width="9" height="9" rx="2"/><rect class="hs-win" x="36" y="32" width="9" height="9" rx="2"/><rect class="hs-door" x="26" y="38" width="8" height="14" rx="2"/><circle cx="30" cy="20" r="9" fill="#fff"/><text x="30" y="24.5" font-size="12" text-anchor="middle">${emo}</text></svg>`;
+}
+function treeSvg() {
+  const fr = [[32,22],[47,31],[17,35],[39,43],[25,47],[52,45],[11,47]];
+  return `<svg viewBox="0 0 64 84"><circle class="tglow" cx="32" cy="36" r="40" fill="#BFE3C9" opacity=".14"/><ellipse cx="32" cy="80" rx="22" ry="4" fill="rgba(0,0,0,.15)"/><rect x="28" y="50" width="8" height="30" rx="3" fill="#8A6A3B"/><circle cx="32" cy="26" r="22" fill="#2E8B57"/><circle cx="15" cy="40" r="15" fill="#3FA66B"/><circle cx="49" cy="40" r="15" fill="#3FA66B"/><circle cx="32" cy="44" r="16" fill="#2E8B57"/>${fr.map(([x,y]) => `<path class="fr" transform="translate(${x-5.5},${y-6}) scale(.11)" d="${HEART}" fill="#FF6A4D"/>`).join('')}</svg>`;
+}
+function teamTree() {
+  const m = dayOff(0).slice(0, 7), people = new Set(rows.map(x => x.n));
+  const total = rows.filter(x => x.d.slice(0, 7) === m).reduce((a, x) => a + x.c.reduce((p, q) => p + q, 0), 0);
+  const goal = Math.max(3, people.size) * TEAM_GOAL_PER, p = Math.min(1, total / goal);
+  return {total, goal, p, fruits: Math.min(7, Math.floor(p * 7))};
+}
+function renderTeamTree() {
+  const t = teamTree(), mon = +dayOff(0).slice(5, 7);
+  document.querySelectorAll('.tt').forEach(el => {
+    el.querySelector('.ttL').textContent = `${mon}월 굿리치 팀 나무`;
+    el.querySelector('.ttN').textContent = t.total; el.querySelector('.ttG').textContent = `/ ${t.goal}개`;
+    el.querySelector('.ttF').textContent = t.p >= 1 ? '목표 달성! 🎉' : (t.fruits ? `열매 ${t.fruits}개 🍎` : '자라는 중 🌱');
+    el.querySelector('i').style.width = (t.p * 100) + '%';
+    el.querySelector('.ttH').textContent = t.p >= 1 ? '이번 달 팀 나무가 다 자랐어요. 모두 덕분이에요!' : `팀이 함께 체크한 만큼 나무가 자라요. 다음 열매까지 ${Math.ceil((t.fruits + 1) / 7 * t.goal) - t.total}개!`;
+  });
+  const tr = $('ttree'); if (!tr) return;
+  tr.style.setProperty('--g', (0.55 + 0.45 * t.p).toFixed(3));
+  tr.querySelectorAll('.fr').forEach((f, i) => f.classList.toggle('on', i < t.fruits));
+}
+function bubble(el, text, ms) {
+  if (!el) return; el.querySelectorAll('.bub').forEach(b => b.remove());
+  const b = document.createElement('span'); b.className = 'bub'; b.textContent = text; el.appendChild(b);
+  setTimeout(() => b.remove(), ms || 5000);
+}
+function villageExtra() {
+  const h = new Date().getHours(), map = $('map');
+  map.classList.toggle('night', h >= 19 || h < 6); map.classList.toggle('eve', h >= 17 && h < 19);
+  const n = checks.reduce((a, b) => a + b, 0);
+  map.querySelectorAll('.deco').forEach((d, i) => d.classList.toggle('on', i < n));
+  renderTeamTree();
+  const got = INBOX.filter(c => c.to === me.n && c.d === dayOff(0)).pop();
+  if (got) { const k = 'core10-bub-' + got.d + got.t + got.f; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); setTimeout(() => bubble($('hero'), `${got.f}: ${got.m}`, 7000), 600); } }
+}
+const _renderVillage = renderVillage; renderVillage = function () { _renderVillage(); villageExtra(); };
+const _renderTeam = renderTeam; renderTeam = function () { _renderTeam(); if (loaded) renderTeamTree(); };
+/* ---------- 내 성장 기록: 단계 · 배지 · 달력 ---------- */
+let INBOX = [], BASE = {s: 0, days: 0, f: 0, ch: 0};
+const LV = [['🌰','씨앗',0],['🌱','새싹',30],['🌿','줄기',100],['🌳','나무',250],['🍎','열매',500],['🏞️','숲',1000]];
+const sum10 = c => c.reduce((a, b) => a + b, 0);
+function winTot() { const o = {s: 0, days: 0, f: 0}; rows.filter(x => x.n === me.n).forEach(x => { const s = sum10(x.c); o.s += s; if (s) o.days++; if (s === 10) o.f++; }); return o; }
+function setBase(tot) { const t = tot && tot[me.n], w = winTot(); BASE = t ? {s: Math.max(0, t.s - w.s), days: Math.max(0, t.days - w.days), f: Math.max(0, t.f - w.f), ch: t.ch || 0} : {s: 0, days: 0, f: 0, ch: 0}; }
+function myTot() { const w = winTot(); return {s: BASE.s + w.s, days: BASE.days + w.days, f: BASE.f + w.f, ch: BASE.ch}; }
+const monKey = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return ymd(x); };
+function myStats() {
+  const mine = rows.filter(x => x.n === me.n && x.c.some(Boolean)), ds = mine.map(x => x.d).sort();
+  let best = 0, run = 0, prev = null;
+  ds.forEach(d => { const p = new Date(d + 'T12:00:00'); p.setDate(p.getDate() - 1); run = prev === ymd(p) ? run + 1 : 1; prev = d; best = Math.max(best, run); });
+  const wk = {}; mine.forEach(x => { const k = monKey(x.d), o = wk[k] = wk[k] || [0, 0]; o[0] += x.c[0]; o[1] += x.c[6]; });
+  return {best, ex: Math.max(0, ...Object.values(wk).map(o => o[0])), stp: Math.max(0, ...Object.values(wk).map(o => o[1]))};
+}
+const BADGES = [
+  ['first','🌱','첫 체크', (t) => t.s >= 1], ['s3','🔥','3일 연속', (t, m) => m.best >= 3], ['s7','⭐','7일 연속', (t, m) => m.best >= 7], ['s30','🏆','30일 연속', (t, m) => m.best >= 30],
+  ['full','🎉','10개 완성', (t) => t.f >= 1], ['ex5','💪','운동 주 5일', (t, m) => m.ex >= 5], ['stp3','🗣️','STP 주 3회', (t, m) => m.stp >= 3], ['ch10','👏','응원 10번', (t) => t.ch >= 10],
+  ['d30','📅','기록 30일', (t) => t.days >= 30], ['d100','💎','기록 100일', (t) => t.days >= 100], ['c100','🍀','CORE 100개', (t) => t.s >= 100], ['c500','👑','CORE 500개', (t) => t.s >= 500]
+];
+function renderGrowth() {
+  const t = myTot(), m = myStats();
+  let li = 0; LV.forEach((l, i) => { if (t.s >= l[2]) li = i; });
+  const cur = LV[li], nx = LV[li + 1];
+  $('lvIc').textContent = cur[0]; $('lvName').textContent = cur[1]; $('lvStep').textContent = `나의 단계 ${li + 1} / ${LV.length} · 지금까지 CORE ${t.s}개`;
+  $('lvPath').innerHTML = LV.map((l, i) => i === li ? `<u>${l[1]}</u>` : l[1]).join(' → ');
+  $('lvBar').style.width = (nx ? Math.min(100, (t.s - cur[2]) / (nx[2] - cur[2]) * 100) : 100) + '%';
+  $('lvNext').textContent = nx ? `다음 단계 "${nx[1]}"까지 CORE ${nx[2] - t.s}개 남았어요.` : '가장 높은 단계예요. 정말 대단해요!';
+  const key = 'core10-bd-' + me.n, had = localStorage.getItem(key), old = new Set(JSON.parse(had || '[]'));
+  const fresh = []; BADGES.forEach(b => { if (!old.has(b[0]) && b[3](t, m)) { old.add(b[0]); fresh.push(b); } });
+  if (fresh.length) { localStorage.setItem(key, JSON.stringify([...old])); if (had && loaded) setTimeout(() => toast(`새 배지를 받았어요! ${fresh[0][1]} ${fresh[0][2]}`), 1200); }
+  else if (!had && loaded) localStorage.setItem(key, '[]');
+  $('bdTitle').textContent = `모은 배지 ${old.size} / ${BADGES.length}`;
+  $('bd').innerHTML = BADGES.map(b => `<div class="${old.has(b[0]) ? '' : 'off'}"><i>${b[1]}</i>${b[2]}</div>`).join('');
+  const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), first = (new Date(y, mo, 1).getDay() + 6) % 7, last = new Date(y, mo + 1, 0).getDate();
+  $('calTitle').textContent = `${mo + 1}월 달력`;
+  const mineBy = {}; rows.filter(x => x.n === me.n).forEach(x => mineBy[x.d] = sum10(x.c));
+  $('cal').innerHTML = ['월','화','수','목','금','토','일'].map(d => `<div class="h">${d}</div>`).join('') + '<div class="x"></div>'.repeat(first) +
+    [...Array(last)].map((_, i) => { const d = y + '-' + pad(mo + 1) + '-' + pad(i + 1), n = mineBy[d] || 0, td = d === dayOff(0), ft = i + 1 > now.getDate();
+      return `<div class="${td ? 'td ' : ''}${ft ? 'ft' : n ? '' : 'z'}" style="${n ? `background:rgba(14,58,43,${(0.25 + n * 0.075).toFixed(2)})` : ''}">${i + 1}</div>`; }).join('');
+  const inb = INBOX.filter(c => c.to === me.n).slice(-5).reverse();
+  $('inbox').hidden = !inb.length;
+  $('inboxList').innerHTML = inb.map(c => { const r = rows.find(x => x.n === c.f && x.av); return `<div class="inb"><i>${esc(r ? r.av : '👏')}</i><div>${esc(c.f)}님 · ${esc(c.m)}<small>${c.d === dayOff(0) ? '오늘' : c.d === dayOff(1) ? '어제' : (+c.d.slice(5,7)) + '/' + (+c.d.slice(8))} ${esc(c.t)}</small></div></div>`; }).join('');
+}
+/* ---------- 응원 한마디 고르기 ---------- */
+const PHRASES = ['오늘도 멋져요! 👏','같이 가요 🤝','꾸준함 최고 💪','고마워요 💚'];
+function openCheer(name, msgEl) {
+  $('csWho').textContent = `${name}님께 응원 보내기`;
+  $('csChips').innerHTML = PHRASES.map((p, i) => `<button type="button" data-i="${i}">${p}</button>`).join('');
+  $('csChips').querySelectorAll('button').forEach(b => b.onclick = () => { $('cheerSheet').hidden = true; cheer(name, msgEl, PHRASES[+b.dataset.i]); });
+  $('cheerSheet').hidden = false;
+}
+$('csClose').onclick = () => { $('cheerSheet').hidden = true; };
+$('cheerSheet').onclick = e => { if (e.target === $('cheerSheet')) $('cheerSheet').hidden = true; };
+/* ---------- 매일 저녁 9시 알림: 폰 달력에 매일 일정으로 넣기 ---------- */
+$('remind').onclick = () => {
+  const url = location.origin + location.pathname, d = dayOff(0).replace(/-/g, ''), title = '굿리치 10 CORE 체크';
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//goodrich//10core//KO','BEGIN:VEVENT','UID:10core-daily@goodrich','DTSTAMP:' + d + 'T000000Z','DTSTART;TZID=Asia/Seoul:' + d + 'T210000','DTEND;TZID=Asia/Seoul:' + d + 'T211000','RRULE:FREQ=DAILY','SUMMARY:' + title,'DESCRIPTION:오늘 한 것을 눌러 주세요 ' + url,'URL:' + url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + title,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  } else {
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&details=' + encodeURIComponent('오늘 한 것을 눌러 주세요\n' + url) + '&dates=' + d + 'T210000/' + d + 'T211000&ctz=Asia/Seoul&recur=' + encodeURIComponent('RRULE:FREQ=DAILY'), '_blank');
+  }
+};
 let toastT = null;
 new MutationObserver(() => { const m = $('msg'); clearTimeout(toastT); if (!m.textContent) return; m.classList.add('on'); if (!m.classList.contains('err')) toastT = setTimeout(() => m.classList.remove('on'), 2600); }).observe($('msg'), {childList: true, characterData: true, subtree: true});
 renderAvs();
